@@ -63,33 +63,37 @@ class _NewPasswordWidgetState extends State<NewPasswordWidget> {
                 borderRadius: BorderRadius.circular(8.0),
                 child: Image.asset(
                   'assets/images/Rectangle_83.png',
-                  width: 402.0,
-                  height: 852.0,
+                  width: MediaQuery.sizeOf(context).width * 1.0,
+                  height: double.infinity,
                   fit: BoxFit.cover,
+                  alignment: Alignment(0.0, 0.0),
                 ),
               ),
             ),
             Align(
-              alignment: AlignmentDirectional(-0.04, -1.03),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8.0),
-                child: Image.asset(
-                  'assets/images/logo_5.png',
-                  width: 120.0,
-                  height: 170.0,
-                  fit: BoxFit.contain,
+              alignment: AlignmentDirectional(0.0, -1.0),
+              child: Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8.0),
+                  child: Image.asset(
+                    'assets/images/logo_5.png',
+                    width: 120.0,
+                    height: 170.0,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ),
             Align(
               alignment: AlignmentDirectional(0.0, 1.01),
               child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(0.0, 200.0, 0.0, 0.0),
+                padding: EdgeInsetsDirectional.fromSTEB(0.0, 150.0, 0.0, 0.0),
                 child: Container(
                   decoration: BoxDecoration(),
                   child: Container(
                     width: 397.3,
-                    height: 678.0,
+                    height: 650.0,
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).secondaryBackground,
                       borderRadius: BorderRadius.only(

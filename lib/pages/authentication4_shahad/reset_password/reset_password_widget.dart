@@ -59,21 +59,25 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                 borderRadius: BorderRadius.circular(8.0),
                 child: Image.asset(
                   'assets/images/Rectangle_83.png',
-                  width: 402.0,
+                  width: MediaQuery.sizeOf(context).width * 1.0,
                   height: double.infinity,
                   fit: BoxFit.cover,
+                  alignment: Alignment(0.0, 0.0),
                 ),
               ),
             ),
             Align(
-              alignment: AlignmentDirectional(-0.04, -1.03),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8.0),
-                child: Image.asset(
-                  'assets/images/logo_5.png',
-                  width: 120.0,
-                  height: 170.0,
-                  fit: BoxFit.contain,
+              alignment: AlignmentDirectional(0.0, -1.0),
+              child: Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8.0),
+                  child: Image.asset(
+                    'assets/images/logo_5.png',
+                    width: 120.0,
+                    height: 170.0,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ),
