@@ -643,7 +643,7 @@ class _SellerProfileInvestorViewWidgetState
                                                 Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
-                                                          6.0, 5.0, 0.0, 0.0),
+                                                          9.0, 5.0, 0.0, 0.0),
                                                   child: Container(
                                                     width: 155.0,
                                                     height: 90.0,
