@@ -1,7 +1,7 @@
-import '/auth/supabase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'reset_password_model.dart';
@@ -27,7 +27,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
     super.initState();
     _model = createModel(context, () => ResetPasswordModel());
 
-    _model.emailTextController ??= TextEditingController();
+    _model.textController ??= TextEditingController();
     _model.textFieldFocusNode ??= FocusNode();
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -168,7 +168,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                                 child: Container(
                                   width: 325.0,
                                   child: TextFormField(
-                                    controller: _model.emailTextController,
+                                    controller: _model.textController,
                                     focusNode: _model.textFieldFocusNode,
                                     autofocus: false,
                                     enabled: true,
@@ -287,8 +287,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                                     cursorColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                     enableInteractiveSelection: true,
-                                    validator: _model
-                                        .emailTextControllerValidator
+                                    validator: _model.textControllerValidator
                                         .asValidator(context),
                                   ),
                                 ),
@@ -300,40 +299,46 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                                           .validate()) {
                                     return;
                                   }
-                                  if (_model.emailTextController.text.isEmpty) {
+                                  _model.susses = await actions.sendResetEmail(
+                                    _model.textController.text,
+                                  );
+                                  if (_model.susses == true) {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
                                         content: Text(
-                                          'Email required!',
+                                          'تم إرسال رابط إعادة تعيين كلمة المرور الى بريدك الالكتروني',
+                                          style: TextStyle(
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryText,
+                                          ),
+                                          textAlign: TextAlign.end,
                                         ),
+                                        duration: Duration(milliseconds: 4650),
+                                        backgroundColor:
+                                            FlutterFlowTheme.of(context)
+                                                .alternate,
                                       ),
                                     );
-                                    return;
-                                  }
-                                  await authManager.resetPassword(
-                                    email: _model.emailTextController.text,
-                                    context: context,
-                                    redirectTo:
-                                        "https://radan-wjllfk.flutterflow.app/newPassword",
-                                  );
-                                  ScaffoldMessenger.of(context)
-                                      .hideCurrentSnackBar();
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        'تم إرسال رابط إعادة تعيين كلمة المرور الى بريدك الالكتروني',
-                                        style: TextStyle(
-                                          color: FlutterFlowTheme.of(context)
-                                              .primaryText,
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          'حدث خطأ, يرجى اعادة المحاولة',
+                                          style: TextStyle(
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryText,
+                                          ),
+                                          textAlign: TextAlign.end,
                                         ),
-                                        textAlign: TextAlign.end,
+                                        duration: Duration(milliseconds: 4650),
+                                        backgroundColor:
+                                            FlutterFlowTheme.of(context)
+                                                .alternate,
                                       ),
-                                      duration: Duration(milliseconds: 4650),
-                                      backgroundColor:
-                                          FlutterFlowTheme.of(context)
-                                              .alternate,
-                                    ),
-                                  );
+                                    );
+                                  }
+
+                                  safeSetState(() {});
                                 },
                                 text: 'إرسال رابط استعادة كلمة المرور',
                                 options: FFButtonOptions(

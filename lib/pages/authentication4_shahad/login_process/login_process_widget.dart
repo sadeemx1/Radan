@@ -83,8 +83,7 @@ class _LoginProcessWidgetState extends State<LoginProcessWidget>
           if ((_model.investorrow != null &&
                   (_model.investorrow)!.isNotEmpty) ==
               true) {
-            context.pushNamedAuth(
-                InvestorProfileWidget.routeName, context.mounted);
+            context.pushNamedAuth(HomeTapWidget.routeName, context.mounted);
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(

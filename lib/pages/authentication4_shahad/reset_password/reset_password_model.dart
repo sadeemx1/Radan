@@ -1,5 +1,4 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import '/index.dart';
 import 'reset_password_widget.dart' show ResetPasswordWidget;
 import 'package:flutter/material.dart';
 
@@ -9,9 +8,9 @@ class ResetPasswordModel extends FlutterFlowModel<ResetPasswordWidget> {
   final formKey = GlobalKey<FormState>();
   // State field(s) for TextField widget.
   FocusNode? textFieldFocusNode;
-  TextEditingController? emailTextController;
-  String? Function(BuildContext, String?)? emailTextControllerValidator;
-  String? _emailTextControllerValidator(BuildContext context, String? val) {
+  TextEditingController? textController;
+  String? Function(BuildContext, String?)? textControllerValidator;
+  String? _textControllerValidator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return 'يرجى إدخال البريد الالكتروني';
     }
@@ -25,14 +24,17 @@ class ResetPasswordModel extends FlutterFlowModel<ResetPasswordWidget> {
     return null;
   }
 
+  // Stores action output result for [Custom Action - sendResetEmail] action in Button widget.
+  bool? susses;
+
   @override
   void initState(BuildContext context) {
-    emailTextControllerValidator = _emailTextControllerValidator;
+    textControllerValidator = _textControllerValidator;
   }
 
   @override
   void dispose() {
     textFieldFocusNode?.dispose();
-    emailTextController?.dispose();
+    textController?.dispose();
   }
 }
