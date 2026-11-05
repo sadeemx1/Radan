@@ -35,6 +35,10 @@ class _LoginWidgetState extends State<LoginWidget> {
         _model.textController1?.clear();
         _model.textController2?.clear();
       });
+      safeSetState(() {
+        _model.textController1?.clear();
+        _model.textController2?.clear();
+      });
     });
 
     _model.textController1 ??= TextEditingController();

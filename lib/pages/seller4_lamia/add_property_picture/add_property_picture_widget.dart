@@ -242,8 +242,11 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                       _model.checkedImageURL = await actions.checkImages(
                         currentLoop1Item,
                       );
-                      if (_model.checkedImageURL != null &&
-                          _model.checkedImageURL != '') {
+                      if ((_model.checkedImageURL != null &&
+                              _model.checkedImageURL != '') &&
+                          !FFAppState()
+                              .propertyImage
+                              .contains(_model.checkedImageURL)) {
                         FFAppState()
                             .addToPropertyImage(_model.checkedImageURL!);
                         safeSetState(() {});

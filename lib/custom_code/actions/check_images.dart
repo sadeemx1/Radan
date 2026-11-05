@@ -41,8 +41,7 @@ Future<String> checkImages(
       contentType = 'image/jpeg';
     }
 
-    final filePath =
-        'properties/${DateTime.now().microsecondsSinceEpoch}_$hash.$extension';
+    final filePath = 'properties/$hash.$extension';
 
     final storage = Supabase.instance.client.storage.from('property-images');
 
