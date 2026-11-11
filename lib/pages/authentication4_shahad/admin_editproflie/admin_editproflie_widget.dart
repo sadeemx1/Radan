@@ -52,40 +52,42 @@ class _AdminEditproflieWidgetState extends State<AdminEditproflieWidget> {
           child: Stack(
             children: [
               Align(
-                alignment: AlignmentDirectional(0.0, 0.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    Align(
-                      alignment: AlignmentDirectional(-1.0, -1.0),
-                      child: Padding(
-                        padding:
-                            EdgeInsetsDirectional.fromSTEB(40.0, 0.0, 0.0, 0.0),
-                        child: InkWell(
-                          splashColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () async {
-                            context.safePop();
-                          },
-                          child: FaIcon(
-                            FaIconData(const IconData(
-                                /* arrowCircleLeft */ 0xf0a8,
-                                fontFamily: 'FontAwesomeSolid',
-                                fontPackage: 'font_awesome_flutter')),
-                            color: Color(0xFFD9D9D9),
-                            size: 35.0,
+                alignment: AlignmentDirectional(0.0, -0.2),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      Align(
+                        alignment: AlignmentDirectional(-1.0, -1.0),
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              40.0, 0.0, 0.0, 0.0),
+                          child: InkWell(
+                            splashColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            onTap: () async {
+                              context.safePop();
+                            },
+                            child: FaIcon(
+                              FaIconData(const IconData(
+                                  /* arrowCircleLeft */ 0xf0a8,
+                                  fontFamily: 'FontAwesomeSolid',
+                                  fontPackage: 'font_awesome_flutter')),
+                              color: Color(0xFFD9D9D9),
+                              size: 35.0,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    wrapWithModel(
-                      model: _model.editprofileadminModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: EditprofileadminWidget(),
-                    ),
-                  ],
+                      wrapWithModel(
+                        model: _model.editprofileadminModel,
+                        updateCallback: () => safeSetState(() {}),
+                        child: EditprofileadminWidget(),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Align(

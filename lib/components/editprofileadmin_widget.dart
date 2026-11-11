@@ -49,7 +49,7 @@ class _EditprofileadminWidgetState extends State<EditprofileadminWidget> {
     return Align(
       alignment: AlignmentDirectional(0.0, 0.0),
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(0.0, 100.0, 0.0, 0.0),
+        padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
         child: FutureBuilder<List<AdminRow>>(
           future: AdminTable().querySingleRow(
             queryFn: (q) => q.eqOrNull(

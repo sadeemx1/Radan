@@ -290,57 +290,61 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
-                              FFAppState().addToChatMessages(
-                                  _model.proTextFieldTextController.text);
-                              FFAppState().addToIsBotList(true);
-                              safeSetState(() {});
-                              _model.apiChatResult = await AskGeminiCall.call(
-                                prompt: _model.proTextFieldTextController.text,
-                              );
-
-                              await _model.columnController?.animateTo(
-                                _model
-                                    .columnController!.position.maxScrollExtent,
-                                duration: Duration(milliseconds: 100),
-                                curve: Curves.ease,
-                              );
-                              safeSetState(() {
-                                _model.proTextFieldTextController?.clear();
-                              });
-                              if ((_model.apiChatResult?.succeeded ?? true)) {
-                                FFAppState().addToChatMessages(getJsonField(
-                                  (_model.apiChatResult?.jsonBody ?? ''),
-                                  r'''$.candidates[0].content.parts[0].text''',
-                                ).toString());
-                                FFAppState().addToIsBotList(false);
-                                safeSetState(() {});
-                                await Future.delayed(
-                                  Duration(
-                                    milliseconds: 500,
-                                  ),
-                                );
-                                await _model.columnController?.animateTo(
-                                  _model.columnController!.position
-                                      .maxScrollExtent,
-                                  duration: Duration(milliseconds: 100),
-                                  curve: Curves.ease,
-                                );
-                              } else {
+                              if (_model.proTextFieldTextController.text !=
+                                      '') {
                                 FFAppState().addToChatMessages(
-                                    'عذرًا، تعذّر الرد على طلبك حاليًا. يرجى المحاولة مرة أخرى بعد قليل. 🤖');
-                                FFAppState().addToIsBotList(false);
+                                    _model.proTextFieldTextController.text);
+                                FFAppState().addToIsBotList(true);
                                 safeSetState(() {});
-                                await Future.delayed(
-                                  Duration(
-                                    milliseconds: 500,
-                                  ),
+                                _model.apiChatResult = await AskGeminiCall.call(
+                                  prompt:
+                                      _model.proTextFieldTextController.text,
                                 );
+
                                 await _model.columnController?.animateTo(
                                   _model.columnController!.position
                                       .maxScrollExtent,
                                   duration: Duration(milliseconds: 100),
                                   curve: Curves.ease,
                                 );
+                                safeSetState(() {
+                                  _model.proTextFieldTextController?.clear();
+                                });
+                                if ((_model.apiChatResult?.succeeded ?? true)) {
+                                  FFAppState().addToChatMessages(getJsonField(
+                                    (_model.apiChatResult?.jsonBody ?? ''),
+                                    r'''$.candidates[0].content.parts[0].text''',
+                                  ).toString());
+                                  FFAppState().addToIsBotList(false);
+                                  safeSetState(() {});
+                                  await Future.delayed(
+                                    Duration(
+                                      milliseconds: 500,
+                                    ),
+                                  );
+                                  await _model.columnController?.animateTo(
+                                    _model.columnController!.position
+                                        .maxScrollExtent,
+                                    duration: Duration(milliseconds: 100),
+                                    curve: Curves.ease,
+                                  );
+                                } else {
+                                  FFAppState().addToChatMessages(
+                                      'عذرًا، تعذّر الرد على طلبك حاليًا. يرجى المحاولة مرة أخرى بعد قليل. 🤖');
+                                  FFAppState().addToIsBotList(false);
+                                  safeSetState(() {});
+                                  await Future.delayed(
+                                    Duration(
+                                      milliseconds: 500,
+                                    ),
+                                  );
+                                  await _model.columnController?.animateTo(
+                                    _model.columnController!.position
+                                        .maxScrollExtent,
+                                    duration: Duration(milliseconds: 100),
+                                    curve: Curves.ease,
+                                  );
+                                }
                               }
 
                               safeSetState(() {});
