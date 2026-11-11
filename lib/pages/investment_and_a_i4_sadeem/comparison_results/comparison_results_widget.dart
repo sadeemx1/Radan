@@ -1248,6 +1248,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                         .bodyMedium
                                         .fontStyle,
                                   ),
+                              overflow: TextOverflow.visible,
                             ),
                           ].divide(SizedBox(height: 12.0)),
                         ),

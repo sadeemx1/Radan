@@ -39,7 +39,6 @@ class _LoginWidgetState extends State<LoginWidget> {
         _model.textController1?.clear();
         _model.textController2?.clear();
       });
-      setDarkModeSetting(context, ThemeMode.light);
     });
 
     _model.textController1 ??= TextEditingController();
