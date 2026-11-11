@@ -110,15 +110,11 @@ class _LogOutdialogCopyWidgetState extends State<LogOutdialogCopyWidget> {
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  GoRouter.of(context).prepareAuthEvent(true);
+                  GoRouter.of(context).prepareAuthEvent();
                   await authManager.signOut();
                   GoRouter.of(context).clearRedirectLocation();
 
-                  context.goNamedAuth(
-                    LoginWidget.routeName,
-                    context.mounted,
-                    ignoreRedirect: true,
-                  );
+                  context.goNamedAuth(WelcomeWidget.routeName, context.mounted);
                 },
                 text: 'تسجيل الخروج',
                 options: FFButtonOptions(

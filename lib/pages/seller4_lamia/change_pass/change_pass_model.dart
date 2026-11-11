@@ -25,7 +25,7 @@ class ChangePassModel extends FlutterFlowModel<ChangePassWidget> {
       return 'يجب ألا تتجاوز كلمة المرور 20 خانة';
     }
     if (!RegExp(
-            '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[#@\$!%*?&])[A-Za-z\\d#@\$!%*?&]{8,}\$')
+            '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[#@\$!%*?&_-])[A-Za-z\\d#@\$!%*?&_-]{8,}\$')
         .hasMatch(val)) {
       return 'يرجى تعبيئة 8 خانات, وحرف كبير وصغير وارقام ورمز ';
     }
