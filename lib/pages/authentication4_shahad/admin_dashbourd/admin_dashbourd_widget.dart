@@ -219,7 +219,7 @@ class _AdminDashbourdWidgetState extends State<AdminDashbourdWidget> {
                                             .fontStyle,
                                       ),
                                       color: Color(0xFF092C51),
-                                      fontSize: 24.0,
+                                      fontSize: 20.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.bold,
                                       fontStyle: FlutterFlowTheme.of(context)
