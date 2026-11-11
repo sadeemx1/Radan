@@ -144,7 +144,7 @@ class _DelWidgetState extends State<DelWidget> {
                             widget.propertyID,
                           ),
                         );
-                        Navigator.pop(context);
+                        Navigator.pop(context, true);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(

@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/pages/investment_and_a_i4_sadeem/del/del_widget.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'favorites_page_model.dart';
@@ -48,12 +49,14 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<FavoriteRow>>(
-      future: FavoriteTable().querySingleRow(
-        queryFn: (q) => q.eqOrNull(
-          'InvestorID',
-          currentUserUid,
-        ),
-      ),
+      future: (_model.requestCompleter ??= Completer<List<FavoriteRow>>()
+            ..complete(FavoriteTable().querySingleRow(
+              queryFn: (q) => q.eqOrNull(
+                'InvestorID',
+                currentUserUid,
+              ),
+            )))
+          .future,
       builder: (context, snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
@@ -701,6 +704,12 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
                                                                             );
                                                                           },
                                                                         );
+
+                                                                        safeSetState(() =>
+                                                                            _model.requestCompleter =
+                                                                                null);
+                                                                        await _model
+                                                                            .waitForRequestCompleted();
                                                                       },
                                                                       child:
                                                                           Container(
