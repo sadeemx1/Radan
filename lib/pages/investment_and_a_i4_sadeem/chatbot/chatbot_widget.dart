@@ -2,9 +2,11 @@ import '/backend/api_requests/api_calls.dart';
 import '/components/navigationbar_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'chatbot_model.dart';
 export 'chatbot_model.dart';
 
@@ -30,7 +32,17 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
 
     _model.proTextFieldTextController ??= TextEditingController();
     _model.proTextFieldFocusNode ??= FocusNode();
-
+    _model.proTextFieldFocusNode!.addListener(
+      () async {
+        if ((_model.proTextFieldFocusNode?.hasFocus ?? false) == true) {
+          _model.showNavBar = false;
+          safeSetState(() {});
+        } else {
+          _model.showNavBar = true;
+          safeSetState(() {});
+        }
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -43,6 +55,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -50,6 +64,7 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
+        resizeToAvoidBottomInset: false,
         backgroundColor: FlutterFlowTheme.of(context).info,
         appBar: AppBar(
           backgroundColor: Color(0x29A1ACDB),
@@ -88,7 +103,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                           EdgeInsetsDirectional.fromSTEB(12.0, 0.0, 12.0, 0.0),
                       child: Builder(
                         builder: (context) {
-                          final messageItem = _model.chatMessages1.toList();
+                          final messageItem =
+                              FFAppState().chatMessages.toList();
 
                           return SingleChildScrollView(
                             controller: _model.columnController,
@@ -111,9 +127,11 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        if (_model.isBotList1.elementAtOrNull(
-                                                messageItemIndex) ==
-                                            true)
+                                        if (FFAppState()
+                                                .isBotList
+                                                .elementAtOrNull(
+                                                    messageItemIndex) ==
+                                            false)
                                           Flexible(
                                             child: Container(
                                               constraints: BoxConstraints(
@@ -133,7 +151,12 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                                                       CrossAxisAlignment.end,
                                                   children: [
                                                     AutoSizeText(
-                                                      messageItemItem,
+                                                      valueOrDefault<String>(
+                                                        functions
+                                                            .formatArabicText(
+                                                                messageItemItem),
+                                                        'messageitem',
+                                                      ),
                                                       textAlign: TextAlign.end,
                                                       style:
                                                           FlutterFlowTheme.of(
@@ -179,9 +202,11 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        if (_model.isBotList1.elementAtOrNull(
-                                                messageItemIndex) ==
-                                            false)
+                                        if (FFAppState()
+                                                .isBotList
+                                                .elementAtOrNull(
+                                                    messageItemIndex) ==
+                                            true)
                                           Flexible(
                                             child: Container(
                                               constraints: BoxConstraints(
@@ -265,9 +290,9 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
-                              _model.addToChatMessages1(
+                              FFAppState().addToChatMessages(
                                   _model.proTextFieldTextController.text);
-                              _model.addToIsBotList1(false);
+                              FFAppState().addToIsBotList(true);
                               safeSetState(() {});
                               _model.apiChatResult = await AskGeminiCall.call(
                                 prompt: _model.proTextFieldTextController.text,
@@ -283,11 +308,27 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                                 _model.proTextFieldTextController?.clear();
                               });
                               if ((_model.apiChatResult?.succeeded ?? true)) {
-                                _model.addToChatMessages1(getJsonField(
+                                FFAppState().addToChatMessages(getJsonField(
                                   (_model.apiChatResult?.jsonBody ?? ''),
                                   r'''$.candidates[0].content.parts[0].text''',
                                 ).toString());
-                                _model.addToIsBotList1(true);
+                                FFAppState().addToIsBotList(false);
+                                safeSetState(() {});
+                                await Future.delayed(
+                                  Duration(
+                                    milliseconds: 500,
+                                  ),
+                                );
+                                await _model.columnController?.animateTo(
+                                  _model.columnController!.position
+                                      .maxScrollExtent,
+                                  duration: Duration(milliseconds: 100),
+                                  curve: Curves.ease,
+                                );
+                              } else {
+                                FFAppState().addToChatMessages(
+                                    'عذرًا، تعذّر الرد على طلبك حاليًا. يرجى المحاولة مرة أخرى بعد قليل. 🤖');
+                                FFAppState().addToIsBotList(false);
                                 safeSetState(() {});
                                 await Future.delayed(
                                   Duration(
@@ -471,16 +512,17 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                       ),
                     ),
                   ),
-                  Align(
-                    alignment: AlignmentDirectional(0.0, 1.0),
-                    child: wrapWithModel(
-                      model: _model.navigationbarModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: NavigationbarWidget(
-                        selectedTab: 'محادثة',
+                  if (_model.showNavBar == true)
+                    Align(
+                      alignment: AlignmentDirectional(0.0, 1.0),
+                      child: wrapWithModel(
+                        model: _model.navigationbarModel,
+                        updateCallback: () => safeSetState(() {}),
+                        child: NavigationbarWidget(
+                          selectedTab: 'محادثة',
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ],

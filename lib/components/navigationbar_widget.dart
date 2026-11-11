@@ -170,7 +170,7 @@ class _NavigationbarWidgetState extends State<NavigationbarWidget> {
               highlightColor: Colors.transparent,
               onTap: () async {
                 context.pushNamed(
-                  ChatbotCopyWidget.routeName,
+                  ChatbotWidget.routeName,
                   extra: <String, dynamic>{
                     '__transition_info__': TransitionInfo(
                       hasTransition: true,

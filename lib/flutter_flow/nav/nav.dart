@@ -108,11 +108,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => RejectedAccountWidget(),
         ),
         FFRoute(
-          name: ChatbotWidget.routeName,
-          path: ChatbotWidget.routePath,
-          builder: (context, params) => ChatbotWidget(),
-        ),
-        FFRoute(
           name: EditProfileWidget.routeName,
           path: EditProfileWidget.routePath,
           builder: (context, params) => EditProfileWidget(
@@ -364,6 +359,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: NoPropertyFoundWidget.routeName,
           path: NoPropertyFoundWidget.routePath,
           builder: (context, params) => NoPropertyFoundWidget(),
+        ),
+        FFRoute(
+          name: ChatbotWidget.routeName,
+          path: ChatbotWidget.routePath,
+          builder: (context, params) => ChatbotWidget(),
         ),
         FFRoute(
           name: ChatbotCopyWidget.routeName,

@@ -28,6 +28,8 @@ class ChatbotModel extends FlutterFlowModel<ChatbotWidget> {
   void updateIsBotList1AtIndex(int index, Function(bool) updateFn) =>
       isBotList1[index] = updateFn(isBotList1[index]);
 
+  bool showNavBar = true;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for Column widget.

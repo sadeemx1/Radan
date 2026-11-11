@@ -6,8 +6,6 @@ export '/pages/seller4_lamia/pending_review/pending_review_widget.dart'
     show PendingReviewWidget;
 export '/pages/seller4_lamia/rejected_account/rejected_account_widget.dart'
     show RejectedAccountWidget;
-export '/pages/investment_and_a_i4_sadeem/chatbot/chatbot_widget.dart'
-    show ChatbotWidget;
 export '/pages/seller4_lamia/edit_profile/edit_profile_widget.dart'
     show EditProfileWidget;
 export '/pages/seller4_lamia/add_new_property/add_new_property_widget.dart'
@@ -78,5 +76,7 @@ export '/pages/investment_and_a_i4_sadeem/agent_recommendtion/agent_recommendtio
     show AgentRecommendtionWidget;
 export '/pages/investment_and_a_i4_sadeem/no_property_found/no_property_found_widget.dart'
     show NoPropertyFoundWidget;
+export '/pages/investment_and_a_i4_sadeem/chatbot/chatbot_widget.dart'
+    show ChatbotWidget;
 export '/pages/investment_and_a_i4_sadeem/chatbot_copy/chatbot_copy_widget.dart'
     show ChatbotCopyWidget;

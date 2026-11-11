@@ -32,7 +32,17 @@ class _ChatbotCopyWidgetState extends State<ChatbotCopyWidget> {
 
     _model.proTextFieldTextController ??= TextEditingController();
     _model.proTextFieldFocusNode ??= FocusNode();
-
+    _model.proTextFieldFocusNode!.addListener(
+      () async {
+        if ((_model.proTextFieldFocusNode?.hasFocus ?? false) == true) {
+          _model.showNavBar = false;
+          safeSetState(() {});
+        } else {
+          _model.showNavBar = true;
+          safeSetState(() {});
+        }
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -54,6 +64,7 @@ class _ChatbotCopyWidgetState extends State<ChatbotCopyWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
+        resizeToAvoidBottomInset: false,
         backgroundColor: FlutterFlowTheme.of(context).info,
         appBar: AppBar(
           backgroundColor: Color(0x29A1ACDB),
@@ -501,16 +512,17 @@ class _ChatbotCopyWidgetState extends State<ChatbotCopyWidget> {
                       ),
                     ),
                   ),
-                  Align(
-                    alignment: AlignmentDirectional(0.0, 1.0),
-                    child: wrapWithModel(
-                      model: _model.navigationbarModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: NavigationbarWidget(
-                        selectedTab: 'محادثة',
+                  if (_model.showNavBar == true)
+                    Align(
+                      alignment: AlignmentDirectional(0.0, 1.0),
+                      child: wrapWithModel(
+                        model: _model.navigationbarModel,
+                        updateCallback: () => safeSetState(() {}),
+                        child: NavigationbarWidget(
+                          selectedTab: 'محادثة',
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ],

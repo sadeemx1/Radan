@@ -49,7 +49,7 @@ class _EditprofileinvWidgetState extends State<EditprofileinvWidget> {
     return Align(
       alignment: AlignmentDirectional(0.0, 0.0),
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(0.0, 120.0, 0.0, 0.0),
+        padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
         child: FutureBuilder<List<InvestorRow>>(
           future: InvestorTable().querySingleRow(
             queryFn: (q) => q.eqOrNull(
@@ -426,6 +426,7 @@ class _EditprofileinvWidgetState extends State<EditprofileinvWidget> {
                                           color: FlutterFlowTheme.of(context)
                                               .primaryText,
                                         ),
+                                        textAlign: TextAlign.end,
                                       ),
                                       duration: Duration(milliseconds: 4000),
                                       backgroundColor:
