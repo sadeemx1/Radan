@@ -1525,8 +1525,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                 width: 350.0,
                                 height: 170.0,
                                 decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  color: Colors.white,
                                 ),
                                 child: FutureBuilder<
                                     List<PropertyServicesViewRow>>(
@@ -2112,7 +2111,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                                               String>(
                                                             containerSellerRow
                                                                 ?.profileImage,
-                                                            'https://png.pngtree.com/png-vector/20250825/ourmid/pngtree-smiling-saudi-arabian-man-in-traditional-thobe-and-keffiyeh-png-image_17147850.webp',
+                                                            'https://images.unsplash.com/vector-1742875355318-00d715aec3e8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
                                                           ),
                                                           width: 55.0,
                                                           height: 55.0,
@@ -2232,7 +2231,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                   child: FFButtonWidget(
                                     onPressed: () async {
                                       await launchURL(
-                                          '[https://wa.me/](https://wa.me/)${containerSellerRow?.phoneNum?.toString()}');
+                                          'https://wa.me/${containerSellerRow?.phoneNum?.toString()}');
                                     },
                                     text: 'واتساب',
                                     icon: Icon(

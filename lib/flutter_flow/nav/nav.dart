@@ -366,9 +366,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => ChatbotWidget(),
         ),
         FFRoute(
-          name: ChatbotCopyWidget.routeName,
-          path: ChatbotCopyWidget.routePath,
-          builder: (context, params) => ChatbotCopyWidget(),
+          name: FavoritesPageCopyWidget.routeName,
+          path: FavoritesPageCopyWidget.routePath,
+          builder: (context, params) => FavoritesPageCopyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

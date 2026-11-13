@@ -10,6 +10,8 @@ class MapTapModel extends FlutterFlowModel<MapTapWidget> {
 
   String txtFieldValue = '';
 
+  bool showNavbar = true;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for TextField widget.

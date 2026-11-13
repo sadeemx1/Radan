@@ -12,8 +12,8 @@ String calculateAge(int? yearBuilt) {
   } else if (age == 2) {
     return 'عمر العقار: سنتان';
   } else if (age >= 3 && age <= 10) {
-    return 'عمر العقار:  \u200F$age سنوات';
+    return 'عمر العقار: \u200F$age سنوات';
   } else {
-    return 'عمر العقار: أكثر من \u200F10 سنوات';
+    return 'عمر العقار: \u200F$age سنة';
   }
 }

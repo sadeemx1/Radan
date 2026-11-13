@@ -81,13 +81,14 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
               },
             ),
             title: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(0.0, 1.0, 0.0, 15.0),
+              padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 20.0),
               child: Column(
                 mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
                 children: [
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                        EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 0.0),
                     child: Text(
                       'وجدت لك عقارات ',
                       textAlign: TextAlign.center,
@@ -111,31 +112,31 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
                     padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 9.0),
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.center).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 2.0),
-                          child: Text(
-                            'بناء على تفضيلاتك',
-                            textAlign: TextAlign.center,
-                            style: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  font: GoogleFonts.inter(
+                        Text(
+                          'بناء على تفضيلاتك',
+                          textAlign: TextAlign.center,
+                          style:
+                              FlutterFlowTheme.of(context).bodyMedium.override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FontWeight.normal,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                                    color: Color(0xFF6D6D6D),
+                                    fontSize: 16.0,
+                                    letterSpacing: 0.0,
                                     fontWeight: FontWeight.normal,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
                                   ),
-                                  color: Color(0xFF6D6D6D),
-                                  fontSize: 16.0,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.normal,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .fontStyle,
-                                ),
-                          ),
                         ),
                       ],
                     ),
@@ -165,7 +166,12 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
                             FFAppState().recommendedPropertyIds.toList();
 
                         return ListView.separated(
-                          padding: EdgeInsets.zero,
+                          padding: EdgeInsets.fromLTRB(
+                            0,
+                            0,
+                            0,
+                            60.0,
+                          ),
                           shrinkWrap: true,
                           scrollDirection: Axis.vertical,
                           itemCount: recommendedId.length,

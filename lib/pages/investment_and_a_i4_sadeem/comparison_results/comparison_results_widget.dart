@@ -123,7 +123,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                         children: [
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
-                                0.0, 16.0, 30.0, 12.0),
+                                0.0, 16.0, 70.0, 12.0),
                             child: Row(
                               mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment:

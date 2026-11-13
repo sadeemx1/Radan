@@ -22,3 +22,4 @@ export '/pages/investment_and_a_i4_sadeem/get_user_preferences_text.dart';
 export '/pages/investment_and_a_i4_sadeem/clean_recommendations.dart';
 export '/pages/investment_and_a_i4_sadeem/services_to_json.dart';
 export '/pages/investment_and_a_i4_sadeem/format_arabic_text.dart';
+export '/pages/investment_and_a_i4_sadeem/is_in_list.dart';

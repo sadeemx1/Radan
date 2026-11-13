@@ -40,7 +40,17 @@ class _MapTapWidgetState extends State<MapTapWidget> {
         .then((loc) => safeSetState(() => currentUserLocationValue = loc));
     _model.textController ??= TextEditingController();
     _model.textFieldFocusNode ??= FocusNode();
-
+    _model.textFieldFocusNode!.addListener(
+      () async {
+        if ((_model.textFieldFocusNode?.hasFocus ?? false) == true) {
+          _model.showNavbar = false;
+          safeSetState(() {});
+        } else {
+          _model.showNavbar = true;
+          safeSetState(() {});
+        }
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -975,16 +985,17 @@ class _MapTapWidgetState extends State<MapTapWidget> {
                       ),
                     ),
                   ),
-                  Align(
-                    alignment: AlignmentDirectional(0.0, 1.0),
-                    child: wrapWithModel(
-                      model: _model.navigationbarModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: NavigationbarWidget(
-                        selectedTab: 'الخريطة',
+                  if (_model.showNavbar == true)
+                    Align(
+                      alignment: AlignmentDirectional(0.0, 1.0),
+                      child: wrapWithModel(
+                        model: _model.navigationbarModel,
+                        updateCallback: () => safeSetState(() {}),
+                        child: NavigationbarWidget(
+                          selectedTab: 'الخريطة',
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

@@ -39,7 +39,7 @@ class EditprofileadminModel extends FlutterFlowModel<EditprofileadminWidget> {
       return 'يجب ألا يتجاوز البريد الالكتروني 100 حرف';
     }
     if (!RegExp(kTextValidatorEmailRegex).hasMatch(val)) {
-      return 'Has to be a valid email address.';
+      return 'يرجى ادخال بريد الكتروني صالح';
     }
     return null;
   }

@@ -383,15 +383,35 @@ class _AddPropertyLocationWidgetState extends State<AddPropertyLocationWidget> {
                       children: [
                         FFButtonWidget(
                           onPressed: () async {
-                            context.pushNamed(
-                              AddPropertyPictureWidget.routeName,
-                              queryParameters: {
-                                'sellerId': serializeParam(
-                                  widget.sellerId,
-                                  ParamType.String,
+                            if ((FFAppState().propertyLocation != null) &&
+                                (FFAppState().propertyLatitude != null) &&
+                                (FFAppState().propertyLongitude != null)) {
+                              context.pushNamed(
+                                AddPropertyPictureWidget.routeName,
+                                queryParameters: {
+                                  'sellerId': serializeParam(
+                                    widget.sellerId,
+                                    ParamType.String,
+                                  ),
+                                }.withoutNulls,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'الرجاء ادخال الموقع',
+                                    style: TextStyle(
+                                      color: Color(0xFF092C51),
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  duration: Duration(milliseconds: 4000),
+                                  backgroundColor:
+                                      FlutterFlowTheme.of(context).alternate,
                                 ),
-                              }.withoutNulls,
-                            );
+                              );
+                            }
                           },
                           text: 'التالي',
                           options: FFButtonOptions(

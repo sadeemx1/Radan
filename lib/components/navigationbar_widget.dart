@@ -98,9 +98,7 @@ class _NavigationbarWidgetState extends State<NavigationbarWidget> {
                                 .bodyMedium
                                 .fontStyle,
                           ),
-                          color: widget.selectedTab == 'profile'
-                              ? Color(0xFF092C51)
-                              : FlutterFlowTheme.of(context).secondaryText,
+                          color: Color(0xFF092C51),
                           letterSpacing: 0.0,
                           fontWeight: FlutterFlowTheme.of(context)
                               .bodyMedium

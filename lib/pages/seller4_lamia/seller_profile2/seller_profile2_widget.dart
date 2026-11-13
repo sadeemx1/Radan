@@ -206,6 +206,14 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                           ParamType.String,
                                         ),
                                       }.withoutNulls,
+                                      extra: <String, dynamic>{
+                                        '__transition_info__': TransitionInfo(
+                                          hasTransition: true,
+                                          transitionType:
+                                              PageTransitionType.fade,
+                                          duration: Duration(milliseconds: 0),
+                                        ),
+                                      },
                                     );
                                   },
                                   child: Icon(
@@ -1228,7 +1236,16 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                             hoverColor: Colors.transparent,
                             highlightColor: Colors.transparent,
                             onTap: () async {
-                              context.pushNamed(SellerProfile2Widget.routeName);
+                              context.pushNamed(
+                                SellerProfile2Widget.routeName,
+                                extra: <String, dynamic>{
+                                  '__transition_info__': TransitionInfo(
+                                    hasTransition: true,
+                                    transitionType: PageTransitionType.fade,
+                                    duration: Duration(milliseconds: 0),
+                                  ),
+                                },
+                              );
                             },
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
@@ -1275,6 +1292,13 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                     ParamType.String,
                                   ),
                                 }.withoutNulls,
+                                extra: <String, dynamic>{
+                                  '__transition_info__': TransitionInfo(
+                                    hasTransition: true,
+                                    transitionType: PageTransitionType.fade,
+                                    duration: Duration(milliseconds: 0),
+                                  ),
+                                },
                               );
                             },
                             child: Column(

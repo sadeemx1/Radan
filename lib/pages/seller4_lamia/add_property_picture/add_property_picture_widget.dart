@@ -414,15 +414,34 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                       children: [
                         FFButtonWidget(
                           onPressed: () async {
-                            context.pushNamed(
-                              AddPropertyDetailsWidget.routeName,
-                              queryParameters: {
-                                'sellerId': serializeParam(
-                                  widget.sellerId,
-                                  ParamType.String,
+                            if ((FFAppState().propertyImage.isNotEmpty) ==
+                                true) {
+                              context.pushNamed(
+                                AddPropertyDetailsWidget.routeName,
+                                queryParameters: {
+                                  'sellerId': serializeParam(
+                                    widget.sellerId,
+                                    ParamType.String,
+                                  ),
+                                }.withoutNulls,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'الرجاء ادراج صور للعقار',
+                                    style: TextStyle(
+                                      color: Color(0xFF092C51),
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  duration: Duration(milliseconds: 4000),
+                                  backgroundColor:
+                                      FlutterFlowTheme.of(context).alternate,
                                 ),
-                              }.withoutNulls,
-                            );
+                              );
+                            }
                           },
                           text: 'التالي',
                           options: FFButtonOptions(

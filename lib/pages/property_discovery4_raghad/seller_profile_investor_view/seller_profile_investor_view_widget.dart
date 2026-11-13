@@ -194,7 +194,7 @@ class _SellerProfileInvestorViewWidgetState
                                 valueOrDefault<String>(
                                   sellerProfileInvestorViewSellerRow
                                       ?.profileImage,
-                                  'https://png.pngtree.com/png-vector/20250825/ourmid/pngtree-smiling-saudi-arabian-man-in-traditional-thobe-and-keffiyeh-png-image_17147850.webp',
+                                  'https://images.unsplash.com/vector-1742875355318-00d715aec3e8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
                                 ),
                                 width: 130.0,
                                 height: 130.0,
@@ -1315,8 +1315,9 @@ class _SellerProfileInvestorViewWidgetState
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     10.0, 0.0, 0.0, 0.0),
                                 child: FFButtonWidget(
-                                  onPressed: () {
-                                    print('Button pressed ...');
+                                  onPressed: () async {
+                                    await launchURL(
+                                        'https://wa.me/${sellerProfileInvestorViewSellerRow?.phoneNum?.toString()}');
                                   },
                                   text: 'واتساب',
                                   icon: Icon(
@@ -1368,7 +1369,9 @@ class _SellerProfileInvestorViewWidgetState
                                   onPressed: () async {
                                     await launchUrl(Uri(
                                       scheme: 'tel',
-                                      path: '0508297864',
+                                      path: sellerProfileInvestorViewSellerRow!
+                                          .phoneNum!
+                                          .toString(),
                                     ));
                                   },
                                   text: 'اتصال',

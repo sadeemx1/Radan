@@ -65,7 +65,16 @@ class _AdminnavigationbarWidgetState extends State<AdminnavigationbarWidget> {
               hoverColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () async {
-                context.pushNamed(AdminProfileWidget.routeName);
+                context.pushNamed(
+                  AdminProfileWidget.routeName,
+                  extra: <String, dynamic>{
+                    '__transition_info__': TransitionInfo(
+                      hasTransition: true,
+                      transitionType: PageTransitionType.fade,
+                      duration: Duration(milliseconds: 0),
+                    ),
+                  },
+                );
               },
               child: Column(
                 mainAxisSize: MainAxisSize.max,
@@ -114,7 +123,16 @@ class _AdminnavigationbarWidgetState extends State<AdminnavigationbarWidget> {
               hoverColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () async {
-                context.pushNamed(AdminDashbourdWidget.routeName);
+                context.pushNamed(
+                  AdminDashbourdWidget.routeName,
+                  extra: <String, dynamic>{
+                    '__transition_info__': TransitionInfo(
+                      hasTransition: true,
+                      transitionType: PageTransitionType.fade,
+                      duration: Duration(milliseconds: 0),
+                    ),
+                  },
+                );
               },
               child: Column(
                 mainAxisSize: MainAxisSize.max,

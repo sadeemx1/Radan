@@ -11,6 +11,8 @@ class HomeTapModel extends FlutterFlowModel<HomeTapWidget> {
 
   String txtFieldValue = '';
 
+  bool showNav = true;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for TextField widget.

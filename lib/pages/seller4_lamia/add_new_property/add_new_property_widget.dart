@@ -802,16 +802,35 @@ class _AddNewPropertyWidgetState extends State<AddNewPropertyWidget> {
                           FFAppState().monthlyRent =
                               double.parse(_model.textController4.text);
                           safeSetState(() {});
-
-                          context.pushNamed(
-                            AddPropertyCostWidget.routeName,
-                            queryParameters: {
-                              'sellerId': serializeParam(
-                                widget.sellerId,
-                                ParamType.String,
+                          if ((FFAppState().propertyTitle != '') &&
+                              (FFAppState().propertyType != '') &&
+                              (FFAppState().purchasePrice > 0.0)) {
+                            context.pushNamed(
+                              AddPropertyCostWidget.routeName,
+                              queryParameters: {
+                                'sellerId': serializeParam(
+                                  widget.sellerId,
+                                  ParamType.String,
+                                ),
+                              }.withoutNulls,
+                            );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'الرجاء ادخال بيانات العقار',
+                                  style: TextStyle(
+                                    color: Color(0xFF092C51),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).alternate,
                               ),
-                            }.withoutNulls,
-                          );
+                            );
+                          }
                         },
                         text: 'التالي',
                         options: FFButtonOptions(

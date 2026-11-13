@@ -36,7 +36,17 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
 
     _model.textController ??= TextEditingController();
     _model.textFieldFocusNode ??= FocusNode();
-
+    _model.textFieldFocusNode!.addListener(
+      () async {
+        if ((_model.textFieldFocusNode?.hasFocus ?? false) == true) {
+          _model.showNav = false;
+          safeSetState(() {});
+        } else {
+          _model.showNav = true;
+          safeSetState(() {});
+        }
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -798,7 +808,7 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                   return Column(
                                     mainAxisSize: MainAxisSize.max,
                                     children: List.generate(sortedItem.length,
-                                        (sortedItemIndex) {
+                                            (sortedItemIndex) {
                                       final sortedItemItem =
                                           sortedItem[sortedItemIndex];
                                       return InkWell(
@@ -1346,7 +1356,9 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                           ),
                                         ),
                                       );
-                                    }).divide(SizedBox(height: 16.0)),
+                                    })
+                                        .divide(SizedBox(height: 16.0))
+                                        .addToEnd(SizedBox(height: 110.0)),
                                   );
                                 },
                               ),
@@ -1359,16 +1371,17 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                           .addToEnd(SizedBox(height: 16.0)),
                     ),
                   ),
-                  Align(
-                    alignment: AlignmentDirectional(0.0, 1.0),
-                    child: wrapWithModel(
-                      model: _model.navigationbarModel,
-                      updateCallback: () => safeSetState(() {}),
-                      child: NavigationbarWidget(
-                        selectedTab: 'الرئيسية',
+                  if (_model.showNav == true)
+                    Align(
+                      alignment: AlignmentDirectional(0.0, 1.0),
+                      child: wrapWithModel(
+                        model: _model.navigationbarModel,
+                        updateCallback: () => safeSetState(() {}),
+                        child: NavigationbarWidget(
+                          selectedTab: 'الرئيسية',
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

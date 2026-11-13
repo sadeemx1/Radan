@@ -789,69 +789,91 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                             FFAppState().propertyArea =
                                 double.parse(_model.textController.text);
                             safeSetState(() {});
-                            _model.newProperty = await PropertyTable().insert({
-                              'SellerID': widget.sellerId,
-                              'PropertyName': FFAppState().propertyTitle,
-                              'Type': FFAppState().propertyType,
-                              'Description': FFAppState().propertyDescription,
-                              'Price': FFAppState().purchasePrice,
-                              'monthlyRent': FFAppState().monthlyRent,
-                              'rehabCost': FFAppState().renovationCost,
-                              'OpEx': FFAppState().annualOperatingCost,
-                              'yearBuilt': functions
-                                  .ageToYearBuilt(FFAppState().propertyAge),
-                              'Area': FFAppState().propertyArea,
-                              'numOfRooms': FFAppState().roomsCount,
-                              'numOfLivingrooms': FFAppState().livingroomsCount,
-                              'numOfBathrooms': FFAppState().bathroomsCount,
-                              'Status': 'Available',
-                              'PropertyLocation': <String, dynamic>{
-                                'lat': FFAppState().propertyLatitude,
-                                'lng': FFAppState().propertyLongitude,
-                                'address':
-                                    '${FFAppState().city}،${FFAppState().district}',
-                              },
-                            });
-                            for (int loop1Index = 0;
-                                loop1Index < FFAppState().propertyImage.length;
-                                loop1Index++) {
-                              final currentLoop1Item =
-                                  FFAppState().propertyImage[loop1Index];
-                              await PropertyImagesTable().insert({
-                                'PropertyID': _model.newProperty?.propertyID,
-                                'ImageID': currentLoop1Item,
+                            if ((FFAppState().propertyAge != '') &&
+                                (FFAppState().propertyArea > 0.0)) {
+                              _model.newProperty =
+                                  await PropertyTable().insert({
+                                'SellerID': widget.sellerId,
+                                'PropertyName': FFAppState().propertyTitle,
+                                'Type': FFAppState().propertyType,
+                                'Description': FFAppState().propertyDescription,
+                                'Price': FFAppState().purchasePrice,
+                                'monthlyRent': FFAppState().monthlyRent,
+                                'rehabCost': FFAppState().renovationCost,
+                                'OpEx': FFAppState().annualOperatingCost,
+                                'yearBuilt': functions
+                                    .ageToYearBuilt(FFAppState().propertyAge),
+                                'Area': FFAppState().propertyArea,
+                                'numOfRooms': FFAppState().roomsCount,
+                                'numOfLivingrooms':
+                                    FFAppState().livingroomsCount,
+                                'numOfBathrooms': FFAppState().bathroomsCount,
+                                'Status': 'Available',
+                                'PropertyLocation': <String, dynamic>{
+                                  'lat': FFAppState().propertyLatitude,
+                                  'lng': FFAppState().propertyLongitude,
+                                  'address':
+                                      '${FFAppState().city}،${FFAppState().district}',
+                                },
                               });
-                            }
-                            FFAppState().propertyTitle = '';
-                            FFAppState().propertyType = '';
-                            FFAppState().propertyDescription = '';
-                            FFAppState().purchasePrice = 0.0;
-                            FFAppState().monthlyRent = 0.0;
-                            FFAppState().renovationCost = 0.0;
-                            FFAppState().annualOperatingCost = 0.0;
-                            FFAppState().propertyLocation =
-                                LatLng(24.7135517, 46.6752957);
-                            FFAppState().propertyLatitude = 0.0;
-                            FFAppState().propertyLongitude = 0.0;
-                            FFAppState().propertyAge = '';
-                            FFAppState().propertyArea = 0.0;
-                            FFAppState().roomsCount = 0;
-                            FFAppState().bathroomsCount = 0;
-                            FFAppState().livingroomsCount = 0;
-                            FFAppState().propertyImage = [];
-                            FFAppState().city = '';
-                            FFAppState().district = '';
-                            safeSetState(() {});
+                              for (int loop1Index = 0;
+                                  loop1Index <
+                                      FFAppState().propertyImage.length;
+                                  loop1Index++) {
+                                final currentLoop1Item =
+                                    FFAppState().propertyImage[loop1Index];
+                                await PropertyImagesTable().insert({
+                                  'PropertyID': _model.newProperty?.propertyID,
+                                  'ImageID': currentLoop1Item,
+                                });
+                              }
+                              FFAppState().propertyTitle = '';
+                              FFAppState().propertyType = '';
+                              FFAppState().propertyDescription = '';
+                              FFAppState().purchasePrice = 0.0;
+                              FFAppState().monthlyRent = 0.0;
+                              FFAppState().renovationCost = 0.0;
+                              FFAppState().annualOperatingCost = 0.0;
+                              FFAppState().propertyLocation =
+                                  LatLng(24.7135517, 46.6752957);
+                              FFAppState().propertyLatitude = 0.0;
+                              FFAppState().propertyLongitude = 0.0;
+                              FFAppState().propertyAge = '';
+                              FFAppState().propertyArea = 0.0;
+                              FFAppState().roomsCount = 0;
+                              FFAppState().bathroomsCount = 0;
+                              FFAppState().livingroomsCount = 0;
+                              FFAppState().propertyImage = [];
+                              FFAppState().city = '';
+                              FFAppState().district = '';
+                              safeSetState(() {});
 
-                            context.pushNamed(
-                              SellerProfile2Widget.routeName,
-                              queryParameters: {
-                                'sellerId': serializeParam(
-                                  widget.sellerId,
-                                  ParamType.String,
+                              context.pushNamed(
+                                SellerProfile2Widget.routeName,
+                                queryParameters: {
+                                  'sellerId': serializeParam(
+                                    widget.sellerId,
+                                    ParamType.String,
+                                  ),
+                                }.withoutNulls,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'الرجاء ادخال بيانات العقار',
+                                    style: TextStyle(
+                                      color: Color(0xFF092C51),
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  duration: Duration(milliseconds: 4000),
+                                  backgroundColor:
+                                      FlutterFlowTheme.of(context).alternate,
                                 ),
-                              }.withoutNulls,
-                            );
+                              );
+                            }
 
                             safeSetState(() {});
                           },

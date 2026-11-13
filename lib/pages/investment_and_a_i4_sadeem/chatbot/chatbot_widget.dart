@@ -64,7 +64,6 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        resizeToAvoidBottomInset: false,
         backgroundColor: FlutterFlowTheme.of(context).info,
         appBar: AppBar(
           backgroundColor: Color(0x29A1ACDB),
