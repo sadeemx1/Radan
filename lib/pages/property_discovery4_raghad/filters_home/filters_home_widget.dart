@@ -901,7 +901,7 @@ class _FiltersHomeWidgetState extends State<FiltersHomeWidget> {
                             _model.radioButtonValueController?.reset();
                           });
                         },
-                        text: 'أعادة تعيين',
+                        text: 'إعادة تعيين',
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(

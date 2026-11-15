@@ -818,7 +818,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                             _model.districtDropDownValue = null;
                           });
                         },
-                        text: 'أعادة تعيين',
+                        text: 'إعادة تعيين',
                         options: FFButtonOptions(
                           height: 40.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
