@@ -2134,8 +2134,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                 width: double.infinity,
                                 height: 120.0,
                                 decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  color: Colors.white,
                                 ),
                               ),
                               Row(

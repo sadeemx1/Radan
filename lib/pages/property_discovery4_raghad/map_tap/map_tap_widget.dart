@@ -133,6 +133,10 @@ class _MapTapWidgetState extends State<MapTapWidget> {
             .like(
               'PropertyName',
               '%${_model.textController.text}%',
+            )
+            .eqOrNull(
+              'Status',
+              'Available',
             ),
       ),
       builder: (context, snapshot) {

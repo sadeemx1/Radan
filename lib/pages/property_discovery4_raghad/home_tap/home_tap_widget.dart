@@ -110,6 +110,10 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
             .like(
               'PropertyName',
               '%${_model.textController.text}%',
+            )
+            .eqOrNull(
+              'Status',
+              'Available',
             ),
       ),
       builder: (context, snapshot) {
@@ -376,9 +380,7 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                                           8.0),
                                                 ),
                                                 filled: true,
-                                                fillColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
+                                                fillColor: Colors.white,
                                               ),
                                               style:
                                                   FlutterFlowTheme.of(context)

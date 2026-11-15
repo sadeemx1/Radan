@@ -290,7 +290,7 @@ class _Agent4WidgetState extends State<Agent4Widget> {
                                     );
                                   }
                                 },
-                                text: 'التالي',
+                                text: 'عرض التوصيات',
                                 options: FFButtonOptions(
                                   width: 137.4,
                                   height: 52.0,
