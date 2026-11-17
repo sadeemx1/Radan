@@ -78,5 +78,3 @@ export '/pages/investment_and_a_i4_sadeem/no_property_found/no_property_found_wi
     show NoPropertyFoundWidget;
 export '/pages/investment_and_a_i4_sadeem/chatbot/chatbot_widget.dart'
     show ChatbotWidget;
-export '/pages/investment_and_a_i4_sadeem/favorites_page_copy/favorites_page_copy_widget.dart'
-    show FavoritesPageCopyWidget;

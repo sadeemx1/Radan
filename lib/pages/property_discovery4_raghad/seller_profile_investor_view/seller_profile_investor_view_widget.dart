@@ -247,10 +247,7 @@ class _SellerProfileInvestorViewWidgetState
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   9.0, 4.0, 9.0, 3.0),
                               child: Text(
-                                valueOrDefault<String>(
-                                  sellerProfileInvestorViewSellerRow?.bio,
-                                  'bio',
-                                ),
+                                sellerProfileInvestorViewSellerRow!.bio!,
                                 textAlign: TextAlign.end,
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -304,7 +301,7 @@ class _SellerProfileInvestorViewWidgetState
                                                   .eqOrNull(
                                                     'SellerID',
                                                     sellerProfileInvestorViewSellerRow
-                                                        ?.sellerID,
+                                                        .sellerID,
                                                   )
                                                   .eqOrNull(
                                                     'Status',
@@ -432,7 +429,7 @@ class _SellerProfileInvestorViewWidgetState
                                                   .eqOrNull(
                                                     'SellerID',
                                                     sellerProfileInvestorViewSellerRow
-                                                        ?.sellerID,
+                                                        .sellerID,
                                                   )
                                                   .eqOrNull(
                                                     'Status',
@@ -570,7 +567,7 @@ class _SellerProfileInvestorViewWidgetState
                             future: PropertyTable().queryRows(
                               queryFn: (q) => q.eqOrNull(
                                 'SellerID',
-                                sellerProfileInvestorViewSellerRow?.sellerID,
+                                sellerProfileInvestorViewSellerRow.sellerID,
                               ),
                             ),
                             builder: (context, snapshot) {
@@ -734,7 +731,7 @@ class _SellerProfileInvestorViewWidgetState
                                                             q.eqOrNull(
                                                           'SellerID',
                                                           sellerProfileInvestorViewSellerRow
-                                                              ?.sellerID,
+                                                              .sellerID,
                                                         ),
                                                       ),
                                                       builder:
@@ -793,7 +790,7 @@ class _SellerProfileInvestorViewWidgetState
                                                                     q.eqOrNull(
                                                                   'SellerID',
                                                                   sellerProfileInvestorViewSellerRow
-                                                                      ?.sellerID,
+                                                                      .sellerID,
                                                                 ),
                                                               ),
                                                               builder: (context,
@@ -1317,7 +1314,7 @@ class _SellerProfileInvestorViewWidgetState
                                 child: FFButtonWidget(
                                   onPressed: () async {
                                     await launchURL(
-                                        'https://wa.me/${sellerProfileInvestorViewSellerRow?.phoneNum?.toString()}');
+                                        'https://wa.me/${sellerProfileInvestorViewSellerRow.phoneNum?.toString()}');
                                   },
                                   text: 'واتساب',
                                   icon: Icon(
@@ -1369,7 +1366,7 @@ class _SellerProfileInvestorViewWidgetState
                                   onPressed: () async {
                                     await launchUrl(Uri(
                                       scheme: 'tel',
-                                      path: sellerProfileInvestorViewSellerRow!
+                                      path: sellerProfileInvestorViewSellerRow
                                           .phoneNum!
                                           .toString(),
                                     ));
