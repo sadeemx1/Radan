@@ -53,14 +53,14 @@ class _Agent2WidgetState extends State<Agent2Widget> {
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).chipBackgroundDefault,
         appBar: AppBar(
-          backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+          backgroundColor: Color(0xFFFAF9F6),
           automaticallyImplyLeading: false,
           leading: FlutterFlowIconButton(
             borderColor: Colors.transparent,
             borderRadius: 30.0,
             borderWidth: 1.0,
             buttonSize: 60.0,
-            fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+            fillColor: Color(0xFFFAF9F6),
             icon: Icon(
               Icons.arrow_back_rounded,
               color: Color(0xFF092C51),

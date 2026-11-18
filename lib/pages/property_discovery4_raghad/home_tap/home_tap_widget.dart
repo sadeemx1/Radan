@@ -1132,6 +1132,9 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                                                         .bodyMedium
                                                                         .fontStyle,
                                                                   ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryText,
                                                                   fontSize:
                                                                       12.0,
                                                                   letterSpacing:

@@ -143,7 +143,7 @@ class _MapTapWidgetState extends State<MapTapWidget> {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+            backgroundColor: Color(0xFFFAF9F6),
             body: Center(
               child: SizedBox(
                 width: 50.0,
@@ -166,7 +166,7 @@ class _MapTapWidgetState extends State<MapTapWidget> {
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+            backgroundColor: Color(0xFFFAF9F6),
             body: SafeArea(
               top: true,
               child: Stack(

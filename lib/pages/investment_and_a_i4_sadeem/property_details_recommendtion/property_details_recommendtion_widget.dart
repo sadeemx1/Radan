@@ -412,6 +412,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                             .bodyMedium
                                                             .fontStyle,
                                                   ),
+                                                  color: Colors.black,
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.w500,
                                                   fontStyle:
@@ -1580,8 +1581,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                 width: 350.0,
                                 height: 165.0,
                                 decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
+                                  color: Color(0xFFFAF9F6),
                                 ),
                                 child: FutureBuilder<
                                     List<PropertyServicesViewRow>>(
@@ -2149,7 +2149,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                               String>(
                                                             containerSellerRow
                                                                 ?.profileImage,
-                                                            'https://png.pngtree.com/png-vector/20250825/ourmid/pngtree-smiling-saudi-arabian-man-in-traditional-thobe-and-keffiyeh-png-image_17147850.webp',
+                                                            'https://images.unsplash.com/vector-1742875355318-00d715aec3e8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
                                                           ),
                                                           width: 55.0,
                                                           height: 55.0,
@@ -2287,6 +2287,8 @@ class _PropertyDetailsRecommendtionWidgetState
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
+                                                                        color: Colors
+                                                                            .black,
                                                                         letterSpacing:
                                                                             0.0,
                                                                         fontWeight:
@@ -2345,6 +2347,8 @@ class _PropertyDetailsRecommendtionWidgetState
                                                                               fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                               fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                             ),
+                                                                            color:
+                                                                                Colors.black,
                                                                             letterSpacing:
                                                                                 0.0,
                                                                             fontWeight:
@@ -2385,8 +2389,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                     width: 359.68,
                                     height: 100.0,
                                     decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
+                                      color: Color(0xFFFAF9F6),
                                     ),
                                   ),
                                 ].divide(SizedBox(width: 1.0)),

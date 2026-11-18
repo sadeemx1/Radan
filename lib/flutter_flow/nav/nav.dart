@@ -364,6 +364,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ChatbotWidget.routeName,
           path: ChatbotWidget.routePath,
           builder: (context, params) => ChatbotWidget(),
+        ),
+        FFRoute(
+          name: PropertyDetailsSellerWidget.routeName,
+          path: PropertyDetailsSellerWidget.routePath,
+          builder: (context, params) => PropertyDetailsSellerWidget(
+            propertyItem: params.getParam<PropertyRow>(
+              'propertyItem',
+              ParamType.SupabaseRow,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

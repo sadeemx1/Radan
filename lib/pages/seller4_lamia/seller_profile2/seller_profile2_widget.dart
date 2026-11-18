@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'seller_profile2_model.dart';
@@ -238,7 +239,7 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                               child: Image.network(
                                 valueOrDefault<String>(
                                   sellerProfile2SellerRow?.profileImage,
-                                  'https://png.pngtree.com/png-vector/20250825/ourmid/pngtree-smiling-saudi-arabian-man-in-traditional-thobe-and-keffiyeh-png-image_17147850.webp',
+                                  'https://images.unsplash.com/vector-1742875355318-00d715aec3e8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
                                 ),
                                 width: 130.0,
                                 height: 130.0,
@@ -304,17 +305,23 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                               AlignmentDirectional(0.0, 1.0),
                                           child:
                                               FutureBuilder<List<PropertyRow>>(
-                                            future: PropertyTable().queryRows(
-                                              queryFn: (q) => q
-                                                  .eqOrNull(
-                                                    'SellerID',
-                                                    currentUserUid,
-                                                  )
-                                                  .eqOrNull(
-                                                    'Status',
-                                                    'Sold',
-                                                  ),
-                                            ),
+                                            future: (_model
+                                                        .requestCompleter3 ??=
+                                                    Completer<
+                                                        List<PropertyRow>>()
+                                                      ..complete(PropertyTable()
+                                                          .queryRows(
+                                                        queryFn: (q) => q
+                                                            .eqOrNull(
+                                                              'SellerID',
+                                                              currentUserUid,
+                                                            )
+                                                            .eqOrNull(
+                                                              'Status',
+                                                              'Sold',
+                                                            ),
+                                                      )))
+                                                .future,
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
                                               if (!snapshot.hasData) {
@@ -430,17 +437,23 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                               AlignmentDirectional(0.0, 1.0),
                                           child:
                                               FutureBuilder<List<PropertyRow>>(
-                                            future: PropertyTable().queryRows(
-                                              queryFn: (q) => q
-                                                  .eqOrNull(
-                                                    'SellerID',
-                                                    currentUserUid,
-                                                  )
-                                                  .eqOrNull(
-                                                    'Status',
-                                                    'Available',
-                                                  ),
-                                            ),
+                                            future: (_model
+                                                        .requestCompleter2 ??=
+                                                    Completer<
+                                                        List<PropertyRow>>()
+                                                      ..complete(PropertyTable()
+                                                          .queryRows(
+                                                        queryFn: (q) => q
+                                                            .eqOrNull(
+                                                              'SellerID',
+                                                              currentUserUid,
+                                                            )
+                                                            .eqOrNull(
+                                                              'Status',
+                                                              'Available',
+                                                            ),
+                                                      )))
+                                                .future,
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
                                               if (!snapshot.hasData) {
@@ -568,12 +581,15 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                             ),
                           ),
                           FutureBuilder<List<PropertyRow>>(
-                            future: PropertyTable().queryRows(
-                              queryFn: (q) => q.eqOrNull(
-                                'SellerID',
-                                sellerProfile2SellerRow?.sellerID,
-                              ),
-                            ),
+                            future: (_model.requestCompleter1 ??=
+                                    Completer<List<PropertyRow>>()
+                                      ..complete(PropertyTable().queryRows(
+                                        queryFn: (q) => q.eqOrNull(
+                                          'SellerID',
+                                          sellerProfile2SellerRow?.sellerID,
+                                        ),
+                                      )))
+                                .future,
                             builder: (context, snapshot) {
                               // Customize what your widget looks like when it's loading.
                               if (!snapshot.hasData) {
@@ -612,133 +628,114 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                   return Padding(
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         15.0, 0.0, 15.0, 0.0),
-                                    child: Container(
-                                      width: double.infinity,
-                                      height: double.infinity,
-                                      decoration: BoxDecoration(
-                                        color: Color(0x33C7C7E9),
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                      ),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [
-                                          Padding(
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 5.0, 0.0, 0.0),
-                                            child: Container(
-                                              width: 155.0,
-                                              height: 90.0,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
-                                                borderRadius:
-                                                    BorderRadius.circular(12.0),
-                                              ),
-                                              child: Stack(
-                                                children: [
-                                                  FutureBuilder<
-                                                      List<PropertyImagesRow>>(
-                                                    future:
-                                                        PropertyImagesTable()
-                                                            .queryRows(
-                                                      queryFn: (q) =>
-                                                          q.eqOrNull(
-                                                        'PropertyID',
-                                                        gridViewPropertyRow
-                                                            .propertyID,
+                                    child: InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        context.pushNamed(
+                                          PropertyDetailsSellerWidget.routeName,
+                                          queryParameters: {
+                                            'propertyItem': serializeParam(
+                                              gridViewPropertyRow,
+                                              ParamType.SupabaseRow,
+                                            ),
+                                          }.withoutNulls,
+                                        );
+                                      },
+                                      child: Container(
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: Color(0x33C7C7E9),
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                        ),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.max,
+                                          children: [
+                                            Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 5.0, 0.0, 0.0),
+                                              child: Container(
+                                                width: 155.0,
+                                                height: 90.0,
+                                                decoration: BoxDecoration(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .secondaryBackground,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          12.0),
+                                                ),
+                                                child: Stack(
+                                                  children: [
+                                                    FutureBuilder<
+                                                        List<
+                                                            PropertyImagesRow>>(
+                                                      future:
+                                                          PropertyImagesTable()
+                                                              .queryRows(
+                                                        queryFn: (q) =>
+                                                            q.eqOrNull(
+                                                          'PropertyID',
+                                                          gridViewPropertyRow
+                                                              .propertyID,
+                                                        ),
                                                       ),
-                                                    ),
-                                                    builder:
-                                                        (context, snapshot) {
-                                                      // Customize what your widget looks like when it's loading.
-                                                      if (!snapshot.hasData) {
-                                                        return Center(
-                                                          child: SizedBox(
-                                                            width: 50.0,
-                                                            height: 50.0,
-                                                            child:
-                                                                CircularProgressIndicator(
-                                                              valueColor:
-                                                                  AlwaysStoppedAnimation<
-                                                                      Color>(
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primary,
+                                                      builder:
+                                                          (context, snapshot) {
+                                                        // Customize what your widget looks like when it's loading.
+                                                        if (!snapshot.hasData) {
+                                                          return Center(
+                                                            child: SizedBox(
+                                                              width: 50.0,
+                                                              height: 50.0,
+                                                              child:
+                                                                  CircularProgressIndicator(
+                                                                valueColor:
+                                                                    AlwaysStoppedAnimation<
+                                                                        Color>(
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primary,
+                                                                ),
                                                               ),
                                                             ),
-                                                          ),
-                                                        );
-                                                      }
-                                                      List<PropertyImagesRow>
-                                                          imagePropertyImagesRowList =
-                                                          snapshot.data!;
+                                                          );
+                                                        }
+                                                        List<PropertyImagesRow>
+                                                            imagePropertyImagesRowList =
+                                                            snapshot.data!;
 
-                                                      return ClipRRect(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(12.0),
-                                                        child: Image.network(
-                                                          valueOrDefault<
-                                                              String>(
-                                                            imagePropertyImagesRowList
-                                                                .firstOrNull
-                                                                ?.imageID,
-                                                            'https://png.pngtree.com/thumb_back/fh260/background/20231006/pngtree-stunning-3d-render-of-a-real-estate-house-in-a-luxurious-image_13531406.png',
-                                                          ),
-                                                          width:
-                                                              double.infinity,
-                                                          height:
-                                                              double.infinity,
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                      );
-                                                    },
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(2.0, 2.0,
-                                                                0.0, 0.0),
-                                                    child:
-                                                        FlutterFlowIconButton(
-                                                      borderRadius: 30.0,
-                                                      buttonSize: 25.0,
-                                                      fillColor:
-                                                          Color(0xFF092C51),
-                                                      icon: Icon(
-                                                        Icons.edit_outlined,
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .info,
-                                                        size: 10.0,
-                                                      ),
-                                                      onPressed: () async {
-                                                        context.pushNamed(
-                                                          EditPropertyDeailsWidget
-                                                              .routeName,
-                                                          queryParameters: {
-                                                            'propertyId':
-                                                                serializeParam(
-                                                              gridViewPropertyRow
-                                                                  .propertyID,
-                                                              ParamType.int,
+                                                        return ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                                      12.0),
+                                                          child: Image.network(
+                                                            valueOrDefault<
+                                                                String>(
+                                                              imagePropertyImagesRowList
+                                                                  .firstOrNull
+                                                                  ?.imageID,
+                                                              'https://png.pngtree.com/thumb_back/fh260/background/20231006/pngtree-stunning-3d-render-of-a-real-estate-house-in-a-luxurious-image_13531406.png',
                                                             ),
-                                                          }.withoutNulls,
+                                                            width:
+                                                                double.infinity,
+                                                            height:
+                                                                double.infinity,
+                                                            fit: BoxFit.cover,
+                                                          ),
                                                         );
                                                       },
                                                     ),
-                                                  ),
-                                                  Builder(
-                                                    builder: (context) =>
-                                                        Padding(
+                                                    Padding(
                                                       padding:
                                                           EdgeInsetsDirectional
                                                               .fromSTEB(
-                                                                  29.0,
+                                                                  2.0,
                                                                   2.0,
                                                                   0.0,
                                                                   0.0),
@@ -749,104 +746,184 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                         fillColor:
                                                             Color(0xFF092C51),
                                                         icon: Icon(
-                                                          Icons.delete_outline,
+                                                          Icons.edit_outlined,
                                                           color: FlutterFlowTheme
                                                                   .of(context)
                                                               .info,
                                                           size: 10.0,
                                                         ),
                                                         onPressed: () async {
-                                                          await showDialog(
-                                                            barrierDismissible:
-                                                                false,
-                                                            context: context,
-                                                            builder:
-                                                                (dialogContext) {
-                                                              return Dialog(
-                                                                elevation: 0,
-                                                                insetPadding:
-                                                                    EdgeInsets
-                                                                        .zero,
-                                                                backgroundColor:
-                                                                    Colors
-                                                                        .transparent,
-                                                                alignment: AlignmentDirectional(
-                                                                        0.0,
-                                                                        0.5)
-                                                                    .resolve(
-                                                                        Directionality.of(
-                                                                            context)),
-                                                                child:
-                                                                    GestureDetector(
-                                                                  onTap: () {
-                                                                    FocusScope.of(
-                                                                            dialogContext)
-                                                                        .unfocus();
-                                                                    FocusManager
-                                                                        .instance
-                                                                        .primaryFocus
-                                                                        ?.unfocus();
-                                                                  },
-                                                                  child:
-                                                                      DeletepropertyWidget(
-                                                                    propertyId:
-                                                                        gridViewPropertyRow
-                                                                            .propertyID,
-                                                                  ),
-                                                                ),
-                                                              );
-                                                            },
+                                                          context.pushNamed(
+                                                            EditPropertyDeailsWidget
+                                                                .routeName,
+                                                            queryParameters: {
+                                                              'propertyId':
+                                                                  serializeParam(
+                                                                gridViewPropertyRow
+                                                                    .propertyID,
+                                                                ParamType.int,
+                                                              ),
+                                                            }.withoutNulls,
                                                           );
                                                         },
                                                       ),
                                                     ),
-                                                  ),
-                                                  Align(
-                                                    alignment:
-                                                        AlignmentDirectional(
-                                                            1.0, -1.0),
-                                                    child: Padding(
-                                                      padding:
-                                                          EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  0.0,
-                                                                  63.0,
-                                                                  2.0,
-                                                                  0.0),
-                                                      child: Container(
-                                                        width: 45.0,
-                                                        height: 25.0,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: gridViewPropertyRow
-                                                                      .status ==
-                                                                  'Available'
-                                                              ? Color(
-                                                                  0x9E39E95E)
-                                                              : Color(
-                                                                  0x9EFF2323),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      12.0),
+                                                    Builder(
+                                                      builder: (context) =>
+                                                          Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    29.0,
+                                                                    2.0,
+                                                                    0.0,
+                                                                    0.0),
+                                                        child:
+                                                            FlutterFlowIconButton(
+                                                          borderRadius: 30.0,
+                                                          buttonSize: 25.0,
+                                                          fillColor:
+                                                              Color(0xFF092C51),
+                                                          icon: Icon(
+                                                            Icons
+                                                                .delete_outline,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .info,
+                                                            size: 10.0,
+                                                          ),
+                                                          onPressed: () async {
+                                                            await showDialog(
+                                                              barrierDismissible:
+                                                                  false,
+                                                              context: context,
+                                                              builder:
+                                                                  (dialogContext) {
+                                                                return Dialog(
+                                                                  elevation: 0,
+                                                                  insetPadding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  alignment: AlignmentDirectional(
+                                                                          0.0,
+                                                                          0.5)
+                                                                      .resolve(
+                                                                          Directionality.of(
+                                                                              context)),
+                                                                  child:
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      FocusScope.of(
+                                                                              dialogContext)
+                                                                          .unfocus();
+                                                                      FocusManager
+                                                                          .instance
+                                                                          .primaryFocus
+                                                                          ?.unfocus();
+                                                                    },
+                                                                    child:
+                                                                        DeletepropertyWidget(
+                                                                      propertyId:
+                                                                          gridViewPropertyRow
+                                                                              .propertyID,
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              },
+                                                            ).then((value) =>
+                                                                safeSetState(() =>
+                                                                    _model.deleteResult =
+                                                                        value));
+
+                                                            if (_model
+                                                                    .deleteResult ==
+                                                                true) {
+                                                              safeSetState(() =>
+                                                                  _model.requestCompleter1 =
+                                                                      null);
+                                                              await _model
+                                                                  .waitForRequestCompleted1();
+                                                              safeSetState(() =>
+                                                                  _model.requestCompleter3 =
+                                                                      null);
+                                                              await _model
+                                                                  .waitForRequestCompleted3();
+                                                              safeSetState(() =>
+                                                                  _model.requestCompleter2 =
+                                                                      null);
+                                                              await _model
+                                                                  .waitForRequestCompleted2();
+                                                            }
+
+                                                            safeSetState(() {});
+                                                          },
                                                         ),
-                                                        child: Align(
-                                                          alignment:
-                                                              AlignmentDirectional(
-                                                                  0.0, 0.0),
-                                                          child: Text(
-                                                            gridViewPropertyRow
+                                                      ),
+                                                    ),
+                                                    Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              1.0, -1.0),
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    63.0,
+                                                                    2.0,
+                                                                    0.0),
+                                                        child: Container(
+                                                          width: 45.0,
+                                                          height: 25.0,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: gridViewPropertyRow
                                                                         .status ==
                                                                     'Available'
-                                                                ? 'متاح'
-                                                                : 'مباع',
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
+                                                                ? Color(
+                                                                    0xFFBCFFCA)
+                                                                : Color(
+                                                                    0xFFFFBCBC),
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        12.0),
+                                                          ),
+                                                          child: Align(
+                                                            alignment:
+                                                                AlignmentDirectional(
+                                                                    0.0, 0.0),
+                                                            child: Text(
+                                                              gridViewPropertyRow
+                                                                          .status ==
+                                                                      'Available'
+                                                                  ? 'متاح'
+                                                                  : 'مباع',
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .inter(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: gridViewPropertyRow.status ==
+                                                                            'Available'
+                                                                        ? Color(
+                                                                            0xFF089A00)
+                                                                        : Color(
+                                                                            0xFFF10000),
+                                                                    letterSpacing:
+                                                                        0.0,
                                                                     fontWeight:
                                                                         FontWeight
                                                                             .w500,
@@ -855,77 +932,142 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                                         .bodyMedium
                                                                         .fontStyle,
                                                                   ),
-                                                                  color: gridViewPropertyRow
-                                                                              .status ==
-                                                                          'Available'
-                                                                      ? Color(
-                                                                          0xFF0CFF00)
-                                                                      : Color(
-                                                                          0xFFF10000),
-                                                                  letterSpacing:
-                                                                      0.0,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            Align(
+                                              alignment: AlignmentDirectional(
+                                                  1.0, -1.0),
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        0.0, 5.0, 0.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  mainAxisAlignment:
+                                                      (FFMainAxisAlignment
+                                                              .start)
+                                                          .flutterValue,
+                                                  children: [
+                                                    Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              1.0, -1.0),
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    0.0,
+                                                                    5.0,
+                                                                    0.0),
+                                                        child: Text(
+                                                          gridViewPropertyRow
+                                                              .propertyName,
+                                                          textAlign:
+                                                              TextAlign.end,
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
                                                                   fontWeight:
                                                                       FontWeight
-                                                                          .w500,
+                                                                          .normal,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                                 ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          Align(
-                                            alignment:
-                                                AlignmentDirectional(1.0, -1.0),
-                                            child: Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(0.0, 0.0, 5.0, 0.0),
-                                              child: Text(
-                                                gridViewPropertyRow
-                                                    .propertyName,
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
+                                                                color: Colors
+                                                                    .black,
+                                                                fontSize: 12.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .normal,
+                                                                fontStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontStyle,
-                                                          ),
-                                                          color: Colors.black,
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ].divide(
+                                                      SizedBox(width: 2.0)),
+                                                ),
+                                              ),
+                                            ),
+                                            Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              mainAxisAlignment:
+                                                  (FFMainAxisAlignment.end)
+                                                      .flutterValue,
+                                              children: [
+                                                Text(
+                                                  valueOrDefault<String>(
+                                                    gridViewPropertyRow.address,
+                                                    'المدينة, الحي',
+                                                  ),
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
                                                           fontWeight:
-                                                              FontWeight.bold,
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
                                                           fontStyle:
                                                               FlutterFlowTheme.of(
                                                                       context)
                                                                   .bodyMedium
                                                                   .fontStyle,
                                                         ),
-                                              ),
+                                                        color: Colors.black,
+                                                        fontSize: 11.0,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                ),
+                                                Icon(
+                                                  Icons.location_on,
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .blueDark,
+                                                  size: 16.0,
+                                                ),
+                                              ],
                                             ),
-                                          ),
-                                          Align(
-                                            alignment:
-                                                AlignmentDirectional(1.0, -1.0),
-                                            child: Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(0.0, 5.0, 0.0, 0.0),
+                                            Align(
+                                              alignment: AlignmentDirectional(
+                                                  0.0, 0.0),
                                               child: Row(
-                                                mainAxisSize: MainAxisSize.min,
+                                                mainAxisSize: MainAxisSize.max,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.end)
+                                                        .flutterValue,
                                                 children: [
                                                   Align(
                                                     alignment:
@@ -946,19 +1088,25 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                   Align(
                                                     alignment:
                                                         AlignmentDirectional(
-                                                            1.0, -1.0),
+                                                            1.0, 0.0),
                                                     child: Padding(
                                                       padding:
                                                           EdgeInsetsDirectional
                                                               .fromSTEB(
                                                                   0.0,
                                                                   0.0,
-                                                                  5.0,
+                                                                  2.0,
                                                                   0.0),
                                                       child: Text(
-                                                        gridViewPropertyRow
-                                                            .price
-                                                            .toString(),
+                                                        formatNumber(
+                                                          gridViewPropertyRow
+                                                              .price,
+                                                          formatType: FormatType
+                                                              .decimal,
+                                                          decimalType:
+                                                              DecimalType
+                                                                  .periodDecimal,
+                                                        ),
                                                         textAlign:
                                                             TextAlign.end,
                                                         style: FlutterFlowTheme
@@ -978,7 +1126,7 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                               ),
                                                               color:
                                                                   Colors.black,
-                                                              fontSize: 12.0,
+                                                              fontSize: 11.0,
                                                               letterSpacing:
                                                                   0.0,
                                                               fontWeight:
@@ -995,131 +1143,150 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                       ),
                                                     ),
                                                   ),
-                                                ].divide(SizedBox(width: 2.0)),
+                                                ],
                                               ),
                                             ),
-                                          ),
-                                          Row(
-                                            mainAxisSize: MainAxisSize.max,
-                                            mainAxisAlignment:
-                                                (FFMainAxisAlignment.end)
-                                                    .flutterValue,
-                                            children: [
-                                              Text(
-                                                valueOrDefault<String>(
-                                                  gridViewPropertyRow.address,
-                                                  'المدينة, الحي',
-                                                ),
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
-                                                            fontWeight:
-                                                                FlutterFlowTheme.of(
+                                            Align(
+                                              alignment: AlignmentDirectional(
+                                                  -1.0, 0.0),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.max,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.end)
+                                                        .flutterValue,
+                                                children: [
+                                                  Align(
+                                                    alignment:
+                                                        AlignmentDirectional(
+                                                            1.0, 0.0),
+                                                    child: Padding(
+                                                      padding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  0.0,
+                                                                  0.0,
+                                                                  4.0,
+                                                                  0.0),
+                                                      child: Text(
+                                                        'م²',
+                                                        style: FlutterFlowTheme
+                                                                .of(context)
+                                                            .bodyMedium
+                                                            .override(
+                                                              font: GoogleFonts
+                                                                  .inter(
+                                                                fontWeight: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontWeight,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
+                                                                fontStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontStyle,
-                                                          ),
-                                                          color: Colors.black,
-                                                          fontSize: 11.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                              ),
-                                              Icon(
-                                                Icons.location_on,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .blueDark,
-                                                size: 16.0,
-                                              ),
-                                            ],
-                                          ),
-                                          Align(
-                                            alignment:
-                                                AlignmentDirectional(1.0, 0.0),
-                                            child: Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(0.0, 0.0, 4.0, 0.0),
-                                              child: Text(
-                                                'م²${gridViewPropertyRow.area.toString()}',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
-                                                            fontWeight:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          color: Colors.black,
-                                                          fontSize: 11.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                              ),
-                                            ),
-                                          ),
-                                          Padding(
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 7.0, 0.0),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                Icon(
-                                                  Icons.trending_up_rounded,
-                                                  color: Color(0xFF28AF60),
-                                                  size: 14.0,
-                                                ),
-                                                Text(
-                                                  formatNumber(
-                                                    gridViewPropertyRow.roi!,
-                                                    formatType:
-                                                        FormatType.decimal,
-                                                    decimalType: DecimalType
-                                                        .periodDecimal,
+                                                              ),
+                                                              color:
+                                                                  Colors.black,
+                                                              fontSize: 11.0,
+                                                              letterSpacing:
+                                                                  0.0,
+                                                              fontWeight:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                            ),
+                                                      ),
+                                                    ),
                                                   ),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font: GoogleFonts.inter(
+                                                  Align(
+                                                    alignment:
+                                                        AlignmentDirectional(
+                                                            1.0, 0.0),
+                                                    child: Padding(
+                                                      padding:
+                                                          EdgeInsetsDirectional
+                                                              .fromSTEB(
+                                                                  0.0,
+                                                                  0.0,
+                                                                  4.0,
+                                                                  0.0),
+                                                      child: Text(
+                                                        gridViewPropertyRow.area
+                                                            .toString(),
+                                                        style: FlutterFlowTheme
+                                                                .of(context)
+                                                            .bodyMedium
+                                                            .override(
+                                                              font: GoogleFonts
+                                                                  .inter(
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                              fontSize: 11.0,
+                                                              letterSpacing:
+                                                                  0.0,
+                                                              fontWeight:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                            ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 7.0, 0.0),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.max,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.end,
+                                                children: [
+                                                  Icon(
+                                                    Icons.trending_up_rounded,
+                                                    color: Color(0xFF28AF60),
+                                                    size: 14.0,
+                                                  ),
+                                                  Text(
+                                                    gridViewPropertyRow.roi!
+                                                        .toString(),
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodySmall
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodySmall
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0xFF28AF60),
+                                                          fontSize: 10.0,
+                                                          letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
                                                           fontStyle:
@@ -1128,26 +1295,30 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                                   .bodySmall
                                                                   .fontStyle,
                                                         ),
-                                                        color:
-                                                            Color(0xFF28AF60),
-                                                        fontSize: 10.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                                Text(
-                                                  '%',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts.inter(
+                                                  ),
+                                                  Text(
+                                                    '%',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0xFF28AF60),
+                                                          fontSize: 11.0,
+                                                          letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -1159,29 +1330,26 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                                   .bodyMedium
                                                                   .fontStyle,
                                                         ),
-                                                        color:
-                                                            Color(0xFF28AF60),
-                                                        fontSize: 11.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                                Text(
-                                                  ':العائد على الاستثمار',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodySmall
-                                                      .override(
-                                                        font: GoogleFonts.inter(
+                                                  ),
+                                                  Text(
+                                                    ':العائد على الاستثمار',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodySmall
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodySmall
+                                                                    .fontStyle,
+                                                          ),
+                                                          color: Colors.black,
+                                                          fontSize: 10.0,
+                                                          letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
                                                           fontStyle:
@@ -1190,22 +1358,12 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                                                                   .bodySmall
                                                                   .fontStyle,
                                                         ),
-                                                        color: Colors.black,
-                                                        fontSize: 9.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodySmall
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                              ].divide(SizedBox(width: 4.0)),
+                                                  ),
+                                                ].divide(SizedBox(width: 4.0)),
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   );

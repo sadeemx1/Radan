@@ -52,11 +52,11 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+        backgroundColor: Color(0xFFFAF9F6),
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(80.0),
           child: AppBar(
-            backgroundColor: Color(0xFFF1F4F8),
+            backgroundColor: Color(0xFFFAF9F6),
             automaticallyImplyLeading: false,
             leading: FlutterFlowIconButton(
               borderColor: Colors.transparent,
@@ -88,7 +88,7 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
                 children: [
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 0.0),
+                        EdgeInsetsDirectional.fromSTEB(0.0, 26.0, 0.0, 0.0),
                     child: Text(
                       'وجدت لك عقارات ',
                       textAlign: TextAlign.center,
@@ -99,6 +99,7 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
                                   .bodyMedium
                                   .fontStyle,
                             ),
+                            color: Colors.black,
                             fontSize: 21.0,
                             letterSpacing: 0.0,
                             fontWeight: FontWeight.w600,
@@ -118,30 +119,36 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
                           (FFCrossAxisAlignment.center).flutterValue,
                       textBaseline: TextBaseline.alphabetic,
                       children: [
-                        Text(
-                          'بناء على تفضيلاتك',
-                          textAlign: TextAlign.center,
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FontWeight.normal,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFF6D6D6D),
-                                    fontSize: 16.0,
-                                    letterSpacing: 0.0,
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 0.0, 0.0, 20.0),
+                          child: Text(
+                            'بناء على تفضيلاتك',
+                            textAlign: TextAlign.center,
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  font: GoogleFonts.inter(
                                     fontWeight: FontWeight.normal,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .fontStyle,
                                   ),
+                                  color: Color(0xFF6D6D6D),
+                                  fontSize: 16.0,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FontWeight.normal,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .fontStyle,
+                                  lineHeight: 1.0,
+                                ),
+                          ),
                         ),
                       ],
                     ),
                   ),
-                ],
+                ].addToStart(SizedBox(height: 20.0)),
               ),
             ),
             actions: [],
@@ -641,9 +648,8 @@ class _AgentRecommendtionWidgetState extends State<AgentRecommendtionWidget> {
                                                                       .bodySmall
                                                                       .fontStyle,
                                                                 ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
+                                                                color: Colors
+                                                                    .black,
                                                                 fontSize: 12.0,
                                                                 letterSpacing:
                                                                     0.0,

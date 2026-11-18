@@ -60,17 +60,23 @@ class _ButtonComponentWidgetState extends State<ButtonComponentWidget> {
         height: 40.0,
         padding: EdgeInsets.all(8.0),
         iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        color: widget.textToDisplay == widget.currentSelectedText
-            ? Color(0xFF092C51)
-            : FlutterFlowTheme.of(context).secondaryBackground,
+        color: valueOrDefault<Color>(
+          widget.textToDisplay == widget.currentSelectedText
+              ? Color(0xFF092C51)
+              : Color(0xFFFAF9F6),
+          Color(0xFFFAF9F6),
+        ),
         textStyle: FlutterFlowTheme.of(context).titleSmall.override(
               font: GoogleFonts.poppins(
                 fontWeight: FontWeight.w500,
                 fontStyle: FlutterFlowTheme.of(context).titleSmall.fontStyle,
               ),
-              color: widget.textToDisplay == widget.currentSelectedText
-                  ? FlutterFlowTheme.of(context).secondaryBackground
-                  : Color(0xFF686B6F),
+              color: valueOrDefault<Color>(
+                widget.textToDisplay == widget.currentSelectedText
+                    ? Color(0xFFFAF9F6)
+                    : Color(0xFF686B6F),
+                Color(0xFFFAF9F6),
+              ),
               fontSize: 16.0,
               letterSpacing: 0.0,
               fontWeight: FontWeight.w500,

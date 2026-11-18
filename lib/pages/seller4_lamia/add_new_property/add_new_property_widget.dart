@@ -1,3 +1,4 @@
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -755,6 +756,7 @@ class _AddNewPropertyWidgetState extends State<AddNewPropertyWidget> {
                             FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                       ),
                   textAlign: TextAlign.end,
+                  keyboardType: (FFKeyboardType.number).flutterValue,
                   cursorColor: FlutterFlowTheme.of(context).primaryText,
                   enableInteractiveSelection: true,
                   validator:

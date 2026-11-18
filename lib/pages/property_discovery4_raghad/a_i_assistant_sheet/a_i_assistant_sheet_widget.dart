@@ -153,7 +153,7 @@ class _AIAssistantSheetWidgetState extends State<AIAssistantSheetWidget> {
                     width: 130.0,
                     height: 35.0,
                     decoration: BoxDecoration(
-                      color: FlutterFlowTheme.of(context).secondaryBackground,
+                      color: Color(0xFFFAF9F6),
                       borderRadius: BorderRadius.circular(12.0),
                       border: Border.all(
                         color: Color(0xFF092C51),
@@ -176,7 +176,7 @@ class _AIAssistantSheetWidgetState extends State<AIAssistantSheetWidget> {
                               padding: EdgeInsets.all(8.0),
                               iconPadding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
-                              color: Color(0x00092C51),
+                              color: Color(0xFFFAF9F6),
                               textStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(

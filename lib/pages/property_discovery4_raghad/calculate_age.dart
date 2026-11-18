@@ -1,19 +1,19 @@
 
 
 String calculateAge(int? yearBuilt) {
-  if (yearBuilt == null) return 'غير محدد';
+  if (yearBuilt == null) return '';
 
   int age = DateTime.now().year - yearBuilt;
 
   if (age <= 0) {
-    return 'عمر العقار: جديد';
+    return 'جديد';
   } else if (age == 1) {
-    return 'عمر العقار: سنة واحدة';
+    return 'سنة';
   } else if (age == 2) {
-    return 'عمر العقار: سنتان';
-  } else if (age >= 3 && age <= 10) {
-    return 'عمر العقار: \u200F$age سنوات';
+    return 'سنتين';
+  } else if (age <= 50) {
+    return '$age سنوات';
   } else {
-    return 'عمر العقار: \u200F$age سنة';
+    return '';
   }
 }

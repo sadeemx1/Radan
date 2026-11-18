@@ -54,7 +54,7 @@ class _DelWidgetState extends State<DelWidget> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: FlutterFlowTheme.of(context).secondaryBackground,
+        color: Color(0xFFFAF9F6),
         borderRadius: BorderRadius.only(),
         shape: BoxShape.rectangle,
       ),
@@ -75,7 +75,7 @@ class _DelWidgetState extends State<DelWidget> {
                         fontStyle:
                             FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                       ),
-                      color: Color(0xFF1C1C1E),
+                      color: Colors.black,
                       fontSize: 17.0,
                       letterSpacing: 0.0,
                       fontWeight: FontWeight.bold,
@@ -117,7 +117,7 @@ class _DelWidgetState extends State<DelWidget> {
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFF1C1C1E),
+                                    color: Colors.black,
                                     fontSize: 14.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.bold,

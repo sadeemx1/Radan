@@ -119,7 +119,7 @@ class _DeletepropertyWidgetState extends State<DeletepropertyWidget> {
                       widget.propertyId,
                     ),
                   );
-                  Navigator.pop(context);
+                  Navigator.pop(context, true);
                 },
                 text: 'حذف',
                 options: FFButtonOptions(

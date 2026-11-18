@@ -61,7 +61,7 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+            backgroundColor: Color(0xFFFAF9F6),
             body: Center(
               child: SizedBox(
                 width: 50.0,
@@ -88,7 +88,7 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
+            backgroundColor: Color(0xFFFAF9F6),
             appBar: AppBar(
               backgroundColor: Color(0xFFFAF9F6),
               automaticallyImplyLeading: false,
@@ -628,7 +628,7 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
                                                                                   fontWeight: FontWeight.bold,
                                                                                   fontStyle: FlutterFlowTheme.of(context).bodySmall.fontStyle,
                                                                                 ),
-                                                                                color: FlutterFlowTheme.of(context).primaryText,
+                                                                                color: Colors.black,
                                                                                 fontSize: 12.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
@@ -801,9 +801,8 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
                                                                     child: Icon(
                                                                       Icons
                                                                           .delete,
-                                                                      color: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .secondaryBackground,
+                                                                      color: Color(
+                                                                          0xFFFAF9F6),
                                                                       size:
                                                                           20.0,
                                                                     ),
@@ -1150,8 +1149,7 @@ class _FavoritesPageWidgetState extends State<FavoritesPageWidget> {
                                                   .bodyMedium
                                                   .fontStyle,
                                         ),
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
+                                        color: Color(0xFFFAF9F6),
                                         fontSize: 15.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)

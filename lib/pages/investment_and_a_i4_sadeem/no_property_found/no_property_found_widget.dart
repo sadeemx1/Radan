@@ -60,7 +60,7 @@ class _NoPropertyFoundWidgetState extends State<NoPropertyFoundWidget> {
                   width: double.infinity,
                   height: 451.6,
                   decoration: BoxDecoration(
-                    color: FlutterFlowTheme.of(context).secondaryBackground,
+                    color: Color(0xFFF9F8F5),
                     borderRadius: BorderRadius.circular(24.0),
                     shape: BoxShape.rectangle,
                   ),
@@ -83,8 +83,7 @@ class _NoPropertyFoundWidgetState extends State<NoPropertyFoundWidget> {
                                 width: 120.0,
                                 height: 121.84,
                                 decoration: BoxDecoration(
-                                  color: FlutterFlowTheme.of(context)
-                                      .primaryBackground,
+                                  color: Color(0xFFEDEDE9),
                                   borderRadius: BorderRadius.circular(9999.0),
                                   shape: BoxShape.rectangle,
                                 ),
@@ -208,9 +207,7 @@ class _NoPropertyFoundWidgetState extends State<NoPropertyFoundWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
+                                              color: Color(0xFFFAF9F6),
                                               fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
