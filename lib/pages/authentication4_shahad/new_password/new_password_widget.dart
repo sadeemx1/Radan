@@ -213,6 +213,7 @@ class _NewPasswordWidgetState extends State<NewPasswordWidget> {
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
+                                            fontSize: 16.0,
                                             letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
@@ -290,6 +291,7 @@ class _NewPasswordWidgetState extends State<NewPasswordWidget> {
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
+                                          fontSize: 16.0,
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -384,6 +386,7 @@ class _NewPasswordWidgetState extends State<NewPasswordWidget> {
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
+                                            fontSize: 16.0,
                                             letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
@@ -461,6 +464,7 @@ class _NewPasswordWidgetState extends State<NewPasswordWidget> {
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
+                                          fontSize: 16.0,
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)

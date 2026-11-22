@@ -321,7 +321,7 @@ class _Agent3WidgetState extends State<Agent3Widget> {
                           width: 146.0,
                           height: 37.0,
                           decoration: BoxDecoration(
-                            color: Color(0xFFFAF9F6),
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(12.0),
                             border: Border.all(
                               color: Color(0xFF092C51),
@@ -343,7 +343,7 @@ class _Agent3WidgetState extends State<Agent3Widget> {
                                   padding: EdgeInsets.all(8.0),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  color: Color(0xFFFAF9F6),
+                                  color: Colors.white,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(

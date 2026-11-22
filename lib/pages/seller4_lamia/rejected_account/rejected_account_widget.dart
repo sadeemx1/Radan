@@ -86,7 +86,7 @@ class _RejectedAccountWidgetState extends State<RejectedAccountWidget> {
                     width: MediaQuery.sizeOf(context).width * 3.973,
                     height: 630.0,
                     decoration: BoxDecoration(
-                      color: FlutterFlowTheme.of(context).secondaryBackground,
+                      color: Color(0xFFFAF9F6),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(70.0),
                         topRight: Radius.circular(70.0),
@@ -263,8 +263,7 @@ class _RejectedAccountWidgetState extends State<RejectedAccountWidget> {
                                   16.0, 0.0, 16.0, 0.0),
                               iconPadding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
-                              color: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
+                              color: Color(0xFFFAF9F6),
                               textStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(

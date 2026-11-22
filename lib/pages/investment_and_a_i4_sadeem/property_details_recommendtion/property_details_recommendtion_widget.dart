@@ -2474,7 +2474,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                   child: FFButtonWidget(
                                     onPressed: () async {
                                       await launchURL(
-                                          '[https://wa.me/](https://wa.me/)${containerSellerRow?.phoneNum?.toString()}');
+                                          'https://wa.me/${containerSellerRow?.phoneNum?.toString()}');
                                     },
                                     text: 'واتساب',
                                     icon: Icon(

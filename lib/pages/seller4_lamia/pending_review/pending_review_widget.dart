@@ -72,7 +72,7 @@ class _PendingReviewWidgetState extends State<PendingReviewWidget> {
                     width: 397.3,
                     height: 630.0,
                     decoration: BoxDecoration(
-                      color: FlutterFlowTheme.of(context).secondaryBackground,
+                      color: Color(0xFFFAF9F6),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(70.0),
                         topRight: Radius.circular(70.0),
@@ -166,8 +166,7 @@ class _PendingReviewWidgetState extends State<PendingReviewWidget> {
                           width: 100.0,
                           height: 100.0,
                           decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: Color(0xFFFAF9F6),
                           ),
                         ),
                         FFButtonWidget(

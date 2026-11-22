@@ -100,8 +100,7 @@ class _ChangePassWidgetState extends State<ChangePassWidget> {
                         width: 353.0,
                         height: 370.0,
                         decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
+                          color: Color(0xFFFAF9F6),
                           borderRadius: BorderRadius.circular(16.0),
                         ),
                         child: Form(

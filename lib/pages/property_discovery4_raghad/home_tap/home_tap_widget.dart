@@ -294,6 +294,7 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                                                     .labelMedium
                                                                     .fontStyle,
                                                           ),
+                                                          fontSize: 18.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
@@ -324,6 +325,7 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                                                     .labelMedium
                                                                     .fontStyle,
                                                           ),
+                                                          fontSize: 16.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
@@ -399,6 +401,7 @@ class _HomeTapWidgetState extends State<HomeTapWidget> {
                                                                   .fontStyle,
                                                         ),
                                                         color: Colors.black,
+                                                        fontSize: 16.0,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
                                                             FlutterFlowTheme.of(

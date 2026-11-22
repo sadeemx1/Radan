@@ -240,6 +240,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -301,6 +302,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
+                                            fontSize: 16.0,
                                             letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
@@ -396,7 +398,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
-                                              fontSize: 14.0,
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -474,6 +476,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
+                                            fontSize: 16.0,
                                             letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)

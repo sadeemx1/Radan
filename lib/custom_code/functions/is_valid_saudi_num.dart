@@ -13,9 +13,6 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/backend/supabase/supabase.dart';
 import '/auth/supabase_auth/auth_util.dart';
 
-bool isFavorite(
-  List<int> ids,
-  int id,
-) {
-  return ids.contains(id);
+bool isValidSaudiNum(String phoneNum) {
+  return RegExp(r'^05[0-9]{8}$').hasMatch(phoneNum.trim());
 }

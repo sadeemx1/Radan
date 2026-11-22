@@ -65,7 +65,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Color(0xFFFAF9F6),
         body: SafeArea(
           top: true,
           child: Column(
@@ -75,7 +75,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 15.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Row(
@@ -150,7 +150,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 15.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -179,7 +179,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 20.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -206,7 +206,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 10.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -239,7 +239,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                     color: Color(0xFF092C51),
                     size: 24.0,
                   ),
-                  fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                  fillColor: Color(0xFFFAF9F6),
                   elevation: 2.0,
                   borderColor: FlutterFlowTheme.of(context).alternate,
                   borderWidth: 0.0,
@@ -255,7 +255,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 30.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -282,109 +282,119 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 10.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
-                alignment: AlignmentDirectional(0.89, 0.0),
-                child: Container(
-                  width: 100.0,
-                  child: TextFormField(
-                    controller: _model.textController,
-                    focusNode: _model.textFieldFocusNode,
-                    autofocus: false,
-                    enabled: true,
-                    obscureText: false,
-                    decoration: InputDecoration(
-                      isDense: true,
-                      labelStyle:
-                          FlutterFlowTheme.of(context).labelMedium.override(
-                                font: GoogleFonts.inter(
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .labelMedium
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .labelMedium
-                                      .fontStyle,
-                                ),
-                                letterSpacing: 0.0,
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .labelMedium
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .labelMedium
-                                    .fontStyle,
-                              ),
-                      hintText: 'م2',
-                      hintStyle:
-                          FlutterFlowTheme.of(context).labelMedium.override(
-                                font: GoogleFonts.inter(
-                                  fontWeight: FlutterFlowTheme.of(context)
-                                      .labelMedium
-                                      .fontWeight,
-                                  fontStyle: FlutterFlowTheme.of(context)
-                                      .labelMedium
-                                      .fontStyle,
-                                ),
-                                letterSpacing: 0.0,
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .labelMedium
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .labelMedium
-                                    .fontStyle,
-                              ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Color(0x00000000),
-                          width: 1.0,
-                        ),
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: Color(0x00000000),
-                          width: 1.0,
-                        ),
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      errorBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: FlutterFlowTheme.of(context).error,
-                          width: 1.0,
-                        ),
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      focusedErrorBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                          color: FlutterFlowTheme.of(context).error,
-                          width: 1.0,
-                        ),
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      filled: true,
-                      fillColor: FlutterFlowTheme.of(context).alternate,
-                    ),
-                    style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          font: GoogleFonts.inter(
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .fontStyle,
+                alignment: AlignmentDirectional(-1.0, 0.0),
+                child: Padding(
+                  padding:
+                      EdgeInsetsDirectional.fromSTEB(275.0, 0.0, 16.0, 0.0),
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(),
+                    child: Container(
+                      width: 100.0,
+                      child: TextFormField(
+                        controller: _model.textController,
+                        focusNode: _model.textFieldFocusNode,
+                        autofocus: false,
+                        enabled: true,
+                        obscureText: false,
+                        decoration: InputDecoration(
+                          isDense: true,
+                          labelStyle:
+                              FlutterFlowTheme.of(context).labelMedium.override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .fontStyle,
+                                    ),
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .labelMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .labelMedium
+                                        .fontStyle,
+                                  ),
+                          hintText: 'م2',
+                          hintStyle:
+                              FlutterFlowTheme.of(context).labelMedium.override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .labelMedium
+                                          .fontStyle,
+                                    ),
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .labelMedium
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .labelMedium
+                                        .fontStyle,
+                                  ),
+                          enabledBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Color(0x00000000),
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(12.0),
                           ),
-                          color: Color(0xFF092C51),
-                          letterSpacing: 0.0,
-                          fontWeight: FontWeight.w500,
-                          fontStyle:
-                              FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                          lineHeight: 0.8,
+                          focusedBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: Color(0x00000000),
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          errorBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: FlutterFlowTheme.of(context).error,
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          focusedErrorBorder: OutlineInputBorder(
+                            borderSide: BorderSide(
+                              color: FlutterFlowTheme.of(context).error,
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          filled: true,
+                          fillColor: FlutterFlowTheme.of(context).alternate,
                         ),
-                    textAlign: TextAlign.end,
-                    keyboardType: TextInputType.number,
-                    cursorColor: FlutterFlowTheme.of(context).primaryText,
-                    enableInteractiveSelection: true,
-                    validator:
-                        _model.textControllerValidator.asValidator(context),
+                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                              font: GoogleFonts.inter(
+                                fontWeight: FontWeight.w500,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .fontStyle,
+                              ),
+                              color: Color(0xFF092C51),
+                              fontSize: 16.0,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                              lineHeight: 0.8,
+                            ),
+                        textAlign: TextAlign.end,
+                        keyboardType: TextInputType.number,
+                        cursorColor: FlutterFlowTheme.of(context).primaryText,
+                        enableInteractiveSelection: true,
+                        validator:
+                            _model.textControllerValidator.asValidator(context),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -392,7 +402,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 40.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -457,7 +467,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                                           .fontStyle,
                                     ),
                                     color: Color(0xFF092C51),
-                                    fontSize: 15.0,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
@@ -508,7 +518,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 15.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -556,7 +566,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                                         .fontStyle,
                                   ),
                                   color: Color(0xFF092C51),
-                                  fontSize: 15.0,
+                                  fontSize: 16.0,
                                   letterSpacing: 0.0,
                                   fontWeight: FontWeight.w600,
                                   fontStyle: FlutterFlowTheme.of(context)
@@ -608,7 +618,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 15.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Container(
@@ -653,7 +663,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                                           .fontStyle,
                                     ),
                                     color: Color(0xFF092C51),
-                                    fontSize: 15.0,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w600,
                                     fontStyle: FlutterFlowTheme.of(context)
@@ -704,7 +714,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                 width: 100.0,
                 height: 85.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Row(
@@ -726,10 +736,12 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                       children: [
                         FFButtonWidget(
                           onPressed: () async {
-                            FFAppState().propertyAge = _model.dropDownValue!;
-                            FFAppState().propertyArea =
-                                double.parse(_model.textController.text);
-                            safeSetState(() {});
+                            if (_model.textController.text != '') {
+                              FFAppState().propertyAge = _model.dropDownValue!;
+                              FFAppState().propertyArea =
+                                  double.parse(_model.textController.text);
+                              safeSetState(() {});
+                            }
                             context.safePop();
                           },
                           text: 'الخلف',
@@ -739,7 +751,7 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                             padding: EdgeInsets.all(8.0),
                             iconPadding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            color: Color(0x00092C51),
+                            color: Color(0xFFFAF9F6),
                             textStyle: FlutterFlowTheme.of(context)
                                 .titleSmall
                                 .override(
@@ -785,12 +797,13 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                       children: [
                         FFButtonWidget(
                           onPressed: () async {
-                            FFAppState().propertyAge = _model.dropDownValue!;
-                            FFAppState().propertyArea =
-                                double.parse(_model.textController.text);
-                            safeSetState(() {});
                             if ((FFAppState().propertyAge != '') &&
-                                (FFAppState().propertyArea > 0.0)) {
+                                (FFAppState().propertyArea > 0.0) &&
+                                (_model.textController.text != '')) {
+                              FFAppState().propertyAge = _model.dropDownValue!;
+                              FFAppState().propertyArea =
+                                  double.parse(_model.textController.text);
+                              safeSetState(() {});
                               _model.newProperty =
                                   await PropertyTable().insert({
                                 'SellerID': widget.sellerId,

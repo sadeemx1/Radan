@@ -47,6 +47,9 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
     _model.confirmPasswordTextController ??= TextEditingController();
     _model.textFieldFocusNode4 ??= FocusNode();
 
+    _model.textController3 ??= TextEditingController();
+    _model.textFieldFocusNode5 ??= FocusNode();
+
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -243,6 +246,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                           .labelMedium
                                                           .fontStyle,
                                                 ),
+                                                fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
@@ -308,6 +312,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -413,6 +418,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                           .labelMedium
                                                           .fontStyle,
                                                 ),
+                                                fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
@@ -478,6 +484,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -585,6 +592,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                           .labelMedium
                                                           .fontStyle,
                                                 ),
+                                                fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
@@ -696,6 +704,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -801,6 +810,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                           .labelMedium
                                                           .fontStyle,
                                                 ),
+                                                fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
@@ -883,6 +893,7 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
+                                              fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
@@ -1057,29 +1068,242 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                       ],
                                     ),
                                     if (_model.choiceChipsValue == 'بائع')
-                                      Container(
-                                        width: 279.0,
-                                        height: 99.0,
-                                        decoration: BoxDecoration(
-                                          color: Color(0x58FCD68A),
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                          border: FlutterFlowStyledBorder(
-                                            side: BorderSide(
-                                              color: Color(0xFF87490E),
+                                      Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        children: [
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(1.0, -1.0),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 5.0, 0.0),
+                                              child: Text(
+                                                'رقم الجوال',
+                                                textAlign: TextAlign.end,
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          fontSize: 17.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
                                             ),
-                                            style: FlutterFlowDashStyle.dashed,
-                                            dashLength: 6.0,
-                                            dashGap: 4.0,
                                           ),
-                                        ),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          children: [
-                                            Text(
-                                              'إرفاق رخصة فال',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
+                                          Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 0.0, 0.0, 15.0),
+                                            child: Container(
+                                              width: 325.0,
+                                              child: TextFormField(
+                                                controller:
+                                                    _model.textController3,
+                                                focusNode:
+                                                    _model.textFieldFocusNode5,
+                                                autofocus: false,
+                                                enabled: true,
+                                                obscureText: false,
+                                                decoration: InputDecoration(
+                                                  isDense: true,
+                                                  labelStyle: FlutterFlowTheme
+                                                          .of(context)
+                                                      .labelMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                  hintText: '05...',
+                                                  hintStyle: FlutterFlowTheme
+                                                          .of(context)
+                                                      .labelMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        fontSize: 16.0,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .fontStyle,
+                                                      ),
+                                                  enabledBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color: Color(0x00000000),
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color: Color(0x00000000),
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  errorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedErrorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  filled: true,
+                                                  fillColor:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .alternate,
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          fontSize: 16.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                cursorColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                enableInteractiveSelection:
+                                                    true,
+                                                validator: _model
+                                                    .textController3Validator
+                                                    .asValidator(context),
+                                              ),
+                                            ),
+                                          ),
+                                          Container(
+                                            width: 279.0,
+                                            height: 99.0,
+                                            decoration: BoxDecoration(
+                                              color: Color(0x58FCD68A),
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                              border: FlutterFlowStyledBorder(
+                                                side: BorderSide(
+                                                  color: Color(0xFF87490E),
+                                                ),
+                                                style:
+                                                    FlutterFlowDashStyle.dashed,
+                                                dashLength: 6.0,
+                                                dashGap: 4.0,
+                                              ),
+                                            ),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.max,
+                                              children: [
+                                                Text(
+                                                  'إرفاق رخصة فال',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
                                                       .bodyMedium
                                                       .override(
                                                         font: GoogleFonts.inter(
@@ -1109,12 +1333,12 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                                 .bodyMedium
                                                                 .fontStyle,
                                                       ),
-                                            ),
-                                            Text(
-                                              'بحد اقصى 5 ميجابايت -pdf,jpg,png   ',
-                                              textAlign: TextAlign.justify,
-                                              style:
-                                                  FlutterFlowTheme.of(context)
+                                                ),
+                                                Text(
+                                                  'بحد اقصى 5 ميجابايت -pdf,jpg,png   ',
+                                                  textAlign: TextAlign.justify,
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
                                                       .bodyMedium
                                                       .override(
                                                         font: GoogleFonts.inter(
@@ -1144,70 +1368,72 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                                 .bodyMedium
                                                                 .fontStyle,
                                                       ),
-                                            ),
-                                            FFButtonWidget(
-                                              onPressed: () async {
-                                                final selectedFiles =
-                                                    await selectFiles(
-                                                  multiFile: false,
-                                                );
-                                                if (selectedFiles != null) {
-                                                  safeSetState(() => _model
-                                                          .isDataUploading_uploadData5if =
-                                                      true);
-                                                  var selectedUploadedFiles =
-                                                      <FFUploadedFile>[];
+                                                ),
+                                                FFButtonWidget(
+                                                  onPressed: () async {
+                                                    final selectedFiles =
+                                                        await selectFiles(
+                                                      multiFile: false,
+                                                    );
+                                                    if (selectedFiles != null) {
+                                                      safeSetState(() => _model
+                                                              .isDataUploading_uploadData5if =
+                                                          true);
+                                                      var selectedUploadedFiles =
+                                                          <FFUploadedFile>[];
 
-                                                  try {
-                                                    selectedUploadedFiles =
-                                                        selectedFiles
-                                                            .map((m) =>
-                                                                FFUploadedFile(
-                                                                  name: m
-                                                                      .storagePath
-                                                                      .split(
-                                                                          '/')
-                                                                      .last,
-                                                                  bytes:
-                                                                      m.bytes,
-                                                                  originalFilename:
-                                                                      m.originalFilename,
-                                                                ))
-                                                            .toList();
-                                                  } finally {
-                                                    _model.isDataUploading_uploadData5if =
-                                                        false;
-                                                  }
-                                                  if (selectedUploadedFiles
-                                                          .length ==
-                                                      selectedFiles.length) {
-                                                    safeSetState(() {
-                                                      _model.uploadedLocalFile_uploadData5if =
-                                                          selectedUploadedFiles
-                                                              .first;
-                                                    });
-                                                  } else {
-                                                    safeSetState(() {});
-                                                    return;
-                                                  }
-                                                }
-                                              },
-                                              text: 'إختيار  ملف',
-                                              options: FFButtonOptions(
-                                                width: 120.0,
-                                                height: 29.0,
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        16.0, 0.0, 16.0, 0.0),
-                                                iconPadding:
-                                                    EdgeInsetsDirectional
-                                                        .fromSTEB(
-                                                            0.0, 0.0, 0.0, 0.0),
-                                                color:
-                                                    FlutterFlowTheme.of(context)
+                                                      try {
+                                                        selectedUploadedFiles =
+                                                            selectedFiles
+                                                                .map((m) =>
+                                                                    FFUploadedFile(
+                                                                      name: m
+                                                                          .storagePath
+                                                                          .split(
+                                                                              '/')
+                                                                          .last,
+                                                                      bytes: m
+                                                                          .bytes,
+                                                                      originalFilename:
+                                                                          m.originalFilename,
+                                                                    ))
+                                                                .toList();
+                                                      } finally {
+                                                        _model.isDataUploading_uploadData5if =
+                                                            false;
+                                                      }
+                                                      if (selectedUploadedFiles
+                                                              .length ==
+                                                          selectedFiles
+                                                              .length) {
+                                                        safeSetState(() {
+                                                          _model.uploadedLocalFile_uploadData5if =
+                                                              selectedUploadedFiles
+                                                                  .first;
+                                                        });
+                                                      } else {
+                                                        safeSetState(() {});
+                                                        return;
+                                                      }
+                                                    }
+                                                  },
+                                                  text: 'إختيار  ملف',
+                                                  options: FFButtonOptions(
+                                                    width: 120.0,
+                                                    height: 29.0,
+                                                    padding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(16.0, 0.0,
+                                                                16.0, 0.0),
+                                                    iconPadding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(0.0, 0.0,
+                                                                0.0, 0.0),
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
                                                         .secondaryBackground,
-                                                textStyle:
-                                                    FlutterFlowTheme.of(context)
+                                                    textStyle: FlutterFlowTheme
+                                                            .of(context)
                                                         .titleSmall
                                                         .override(
                                                           font: GoogleFonts
@@ -1238,16 +1464,19 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                                   .titleSmall
                                                                   .fontStyle,
                                                         ),
-                                                elevation: 0.0,
-                                                borderSide: BorderSide(
-                                                  color: Color(0xFF87490E),
+                                                    elevation: 0.0,
+                                                    borderSide: BorderSide(
+                                                      color: Color(0xFF87490E),
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            50.0),
+                                                  ),
                                                 ),
-                                                borderRadius:
-                                                    BorderRadius.circular(50.0),
-                                              ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     Row(
                                       mainAxisSize: MainAxisSize.max,
@@ -1384,22 +1613,16 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                       'invalid') ||
                                                   (_model.choiceChipsValue ==
                                                       'مستثمر')) {
-                                                _model.checkEmailResult =
-                                                    await CheckEmailExistsCall
-                                                        .call(
-                                                  email: _model
-                                                      .emailTextController.text,
-                                                );
-
-                                                if ((_model.checkEmailResult
-                                                            ?.statusCode ??
-                                                        200) ==
-                                                    409) {
+                                                if ((_model.choiceChipsValue ==
+                                                        'بائع') &&
+                                                    (_model.textController3
+                                                                .text ==
+                                                            '')) {
                                                   ScaffoldMessenger.of(context)
                                                       .showSnackBar(
                                                     SnackBar(
                                                       content: Text(
-                                                        'البريد الالكتروني مسجل مسبقا',
+                                                        'يرجى ادخال رقم الجوال',
                                                         style: TextStyle(
                                                           color: FlutterFlowTheme
                                                                   .of(context)
@@ -1417,162 +1640,19 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                     ),
                                                   );
                                                 } else {
-                                                  if ((_model.checkEmailResult
-                                                              ?.statusCode ??
-                                                          200) ==
-                                                      200) {
-                                                    GoRouter.of(context)
-                                                        .prepareAuthEvent();
-                                                    if (_model
-                                                            .passwordTextController
-                                                            .text !=
-                                                        _model
-                                                            .confirmPasswordTextController
-                                                            .text) {
-                                                      ScaffoldMessenger.of(
-                                                              context)
-                                                          .showSnackBar(
-                                                        SnackBar(
-                                                          content: Text(
-                                                            'Passwords don\'t match!',
-                                                          ),
-                                                        ),
-                                                      );
-                                                      return;
-                                                    }
-
-                                                    final user = await authManager
-                                                        .createAccountWithEmail(
-                                                      context,
-                                                      _model.emailTextController
-                                                          .text,
-                                                      _model
-                                                          .passwordTextController
-                                                          .text,
-                                                    );
-                                                    if (user == null) {
-                                                      return;
-                                                    }
-
-                                                    if (_model
-                                                            .choiceChipsValue ==
-                                                        'بائع') {
-                                                      {
-                                                        safeSetState(() => _model
-                                                                .isDataUploading_uploadDataXxn =
-                                                            true);
-                                                        var selectedUploadedFiles =
-                                                            <FFUploadedFile>[];
-                                                        var selectedFiles =
-                                                            <SelectedFile>[];
-                                                        var downloadUrls =
-                                                            <String>[];
-                                                        try {
-                                                          selectedUploadedFiles = _model
-                                                                  .uploadedLocalFile_uploadData5if
-                                                                  .bytes!
-                                                                  .isNotEmpty
-                                                              ? [
-                                                                  _model
-                                                                      .uploadedLocalFile_uploadData5if
-                                                                ]
-                                                              : <FFUploadedFile>[];
-                                                          selectedFiles =
-                                                              selectedFilesFromUploadedFiles(
-                                                            selectedUploadedFiles,
-                                                            storageFolderPath:
-                                                                'licenses',
-                                                          );
-                                                          downloadUrls =
-                                                              await uploadSupabaseStorageFiles(
-                                                            bucketName:
-                                                                'fal-licenses',
-                                                            selectedFiles:
-                                                                selectedFiles,
-                                                          );
-                                                        } finally {
-                                                          _model.isDataUploading_uploadDataXxn =
-                                                              false;
-                                                        }
-                                                        if (selectedUploadedFiles
-                                                                    .length ==
-                                                                selectedFiles
-                                                                    .length &&
-                                                            downloadUrls
-                                                                    .length ==
-                                                                selectedFiles
-                                                                    .length) {
-                                                          safeSetState(() {
-                                                            _model.uploadedLocalFile_uploadDataXxn =
-                                                                selectedUploadedFiles
-                                                                    .first;
-                                                            _model.uploadedFileUrl_uploadDataXxn =
-                                                                downloadUrls
-                                                                    .first;
-                                                          });
-                                                        } else {
-                                                          safeSetState(() {});
-                                                          return;
-                                                        }
-                                                      }
-
-                                                      await SellerTable()
-                                                          .insert({
-                                                        'SellerID':
-                                                            currentUserUid,
-                                                        'Name': _model
-                                                            .textController1
-                                                            .text,
-                                                        'Email': _model
-                                                            .emailTextController
-                                                            .text,
-                                                        'AccountStatus':
-                                                            'Pending',
-                                                        'FalLicense': _model
-                                                            .uploadedFileUrl_uploadDataXxn,
-                                                        'CreatedAt': supaSerialize<
-                                                                DateTime>(
-                                                            getCurrentTimestamp),
-                                                        'FalLicName': _model
-                                                            .uploadedLocalFile_uploadData5if
-                                                            .originalFilename,
-                                                      });
-                                                      GoRouter.of(context)
-                                                          .prepareAuthEvent();
-                                                      await authManager
-                                                          .signOut();
-                                                      GoRouter.of(context)
-                                                          .clearRedirectLocation();
-                                                    } else {
-                                                      await InvestorTable()
-                                                          .insert({
-                                                        'InvestorID':
-                                                            currentUserUid,
-                                                        'Name': _model
-                                                            .textController1
-                                                            .text,
-                                                        'Email': _model
-                                                            .emailTextController
-                                                            .text,
-                                                      });
-                                                      GoRouter.of(context)
-                                                          .prepareAuthEvent();
-                                                      await authManager
-                                                          .signOut();
-                                                      GoRouter.of(context)
-                                                          .clearRedirectLocation();
-                                                    }
-
-                                                    context.pushNamedAuth(
-                                                        LoginWidget.routeName,
-                                                        context.mounted);
-                                                  } else {
+                                                  if ((_model.choiceChipsValue ==
+                                                          'بائع') &&
+                                                      (functions.isValidSaudiNum(
+                                                              _model
+                                                                  .textController3
+                                                                  .text) ==
+                                                          false)) {
                                                     ScaffoldMessenger.of(
                                                             context)
                                                         .showSnackBar(
                                                       SnackBar(
                                                         content: Text(
-                                                          'حدث خطأ, يرجى المحاولة مرة اخرى',
+                                                          'يرجى ادخال رقم صحيح مكون من 10 ارقام ويبدا ب05',
                                                           style: TextStyle(
                                                             color: FlutterFlowTheme
                                                                     .of(context)
@@ -1589,6 +1669,227 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                                 .alternate,
                                                       ),
                                                     );
+                                                  } else {
+                                                    _model.checkEmailResult =
+                                                        await CheckEmailExistsCall
+                                                            .call(
+                                                      email: _model
+                                                          .emailTextController
+                                                          .text,
+                                                    );
+
+                                                    if ((_model.checkEmailResult
+                                                                ?.statusCode ??
+                                                            200) ==
+                                                        409) {
+                                                      ScaffoldMessenger.of(
+                                                              context)
+                                                          .showSnackBar(
+                                                        SnackBar(
+                                                          content: Text(
+                                                            'البريد الالكتروني مسجل مسبقا',
+                                                            style: TextStyle(
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryText,
+                                                            ),
+                                                            textAlign:
+                                                                TextAlign.end,
+                                                          ),
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  4000),
+                                                          backgroundColor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .alternate,
+                                                        ),
+                                                      );
+                                                    } else {
+                                                      if ((_model.checkEmailResult
+                                                                  ?.statusCode ??
+                                                              200) ==
+                                                          200) {
+                                                        GoRouter.of(context)
+                                                            .prepareAuthEvent();
+                                                        if (_model
+                                                                .passwordTextController
+                                                                .text !=
+                                                            _model
+                                                                .confirmPasswordTextController
+                                                                .text) {
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                'Passwords don\'t match!',
+                                                              ),
+                                                            ),
+                                                          );
+                                                          return;
+                                                        }
+
+                                                        final user =
+                                                            await authManager
+                                                                .createAccountWithEmail(
+                                                          context,
+                                                          _model
+                                                              .emailTextController
+                                                              .text,
+                                                          _model
+                                                              .passwordTextController
+                                                              .text,
+                                                        );
+                                                        if (user == null) {
+                                                          return;
+                                                        }
+
+                                                        if (_model
+                                                                .choiceChipsValue ==
+                                                            'بائع') {
+                                                          {
+                                                            safeSetState(() =>
+                                                                _model.isDataUploading_uploadDataXxn =
+                                                                    true);
+                                                            var selectedUploadedFiles =
+                                                                <FFUploadedFile>[];
+                                                            var selectedFiles =
+                                                                <SelectedFile>[];
+                                                            var downloadUrls =
+                                                                <String>[];
+                                                            try {
+                                                              selectedUploadedFiles = _model
+                                                                      .uploadedLocalFile_uploadData5if
+                                                                      .bytes!
+                                                                      .isNotEmpty
+                                                                  ? [
+                                                                      _model
+                                                                          .uploadedLocalFile_uploadData5if
+                                                                    ]
+                                                                  : <FFUploadedFile>[];
+                                                              selectedFiles =
+                                                                  selectedFilesFromUploadedFiles(
+                                                                selectedUploadedFiles,
+                                                                storageFolderPath:
+                                                                    'licenses',
+                                                              );
+                                                              downloadUrls =
+                                                                  await uploadSupabaseStorageFiles(
+                                                                bucketName:
+                                                                    'fal-licenses',
+                                                                selectedFiles:
+                                                                    selectedFiles,
+                                                              );
+                                                            } finally {
+                                                              _model.isDataUploading_uploadDataXxn =
+                                                                  false;
+                                                            }
+                                                            if (selectedUploadedFiles
+                                                                        .length ==
+                                                                    selectedFiles
+                                                                        .length &&
+                                                                downloadUrls
+                                                                        .length ==
+                                                                    selectedFiles
+                                                                        .length) {
+                                                              safeSetState(() {
+                                                                _model.uploadedLocalFile_uploadDataXxn =
+                                                                    selectedUploadedFiles
+                                                                        .first;
+                                                                _model.uploadedFileUrl_uploadDataXxn =
+                                                                    downloadUrls
+                                                                        .first;
+                                                              });
+                                                            } else {
+                                                              safeSetState(
+                                                                  () {});
+                                                              return;
+                                                            }
+                                                          }
+
+                                                          await SellerTable()
+                                                              .insert({
+                                                            'SellerID':
+                                                                currentUserUid,
+                                                            'Name': _model
+                                                                .textController1
+                                                                .text,
+                                                            'Email': _model
+                                                                .emailTextController
+                                                                .text,
+                                                            'AccountStatus':
+                                                                'Pending',
+                                                            'FalLicense': _model
+                                                                .uploadedFileUrl_uploadDataXxn,
+                                                            'CreatedAt':
+                                                                supaSerialize<
+                                                                        DateTime>(
+                                                                    getCurrentTimestamp),
+                                                            'FalLicName': _model
+                                                                .uploadedLocalFile_uploadData5if
+                                                                .originalFilename,
+                                                            'PhoneNum': int
+                                                                .tryParse(_model
+                                                                    .textController3
+                                                                    .text),
+                                                          });
+                                                          GoRouter.of(context)
+                                                              .prepareAuthEvent();
+                                                          await authManager
+                                                              .signOut();
+                                                          GoRouter.of(context)
+                                                              .clearRedirectLocation();
+                                                        } else {
+                                                          await InvestorTable()
+                                                              .insert({
+                                                            'InvestorID':
+                                                                currentUserUid,
+                                                            'Name': _model
+                                                                .textController1
+                                                                .text,
+                                                            'Email': _model
+                                                                .emailTextController
+                                                                .text,
+                                                          });
+                                                          GoRouter.of(context)
+                                                              .prepareAuthEvent();
+                                                          await authManager
+                                                              .signOut();
+                                                          GoRouter.of(context)
+                                                              .clearRedirectLocation();
+                                                        }
+
+                                                        context.pushNamedAuth(
+                                                            LoginWidget
+                                                                .routeName,
+                                                            context.mounted);
+                                                      } else {
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                            content: Text(
+                                                              'حدث خطأ, يرجى المحاولة مرة اخرى',
+                                                              style: TextStyle(
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .primaryText,
+                                                              ),
+                                                              textAlign:
+                                                                  TextAlign.end,
+                                                            ),
+                                                            duration: Duration(
+                                                                milliseconds:
+                                                                    4000),
+                                                            backgroundColor:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .alternate,
+                                                          ),
+                                                        );
+                                                      }
+                                                    }
                                                   }
                                                 }
                                               } else {

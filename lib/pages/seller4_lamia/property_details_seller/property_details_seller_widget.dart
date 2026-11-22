@@ -102,7 +102,7 @@ class _PropertyDetailsSellerWidgetState
       child: Scaffold(
         key: scaffoldKey,
         resizeToAvoidBottomInset: false,
-        backgroundColor: Colors.white,
+        backgroundColor: Color(0xFFFAF9F6),
         body: SafeArea(
           top: true,
           child: Stack(
@@ -306,7 +306,7 @@ class _PropertyDetailsSellerWidgetState
                       child: Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Color(0xFFFAF9F6),
                         ),
                         child: SingleChildScrollView(
                           child: Column(
@@ -1449,7 +1449,7 @@ class _PropertyDetailsSellerWidgetState
                                 width: 350.0,
                                 height: 170.0,
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: Color(0xFFFAF9F6),
                                 ),
                                 child: FutureBuilder<
                                     List<PropertyServicesViewRow>>(
@@ -1758,7 +1758,7 @@ class _PropertyDetailsSellerWidgetState
                       width: 350.0,
                       height: 100.0,
                       decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).secondaryBackground,
+                        color: Color(0xFFFAF9F6),
                       ),
                     ),
                   ],

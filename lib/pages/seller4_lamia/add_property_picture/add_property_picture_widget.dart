@@ -58,7 +58,7 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
       },
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
+        backgroundColor: Color(0xFFFAF9F6),
         body: SafeArea(
           top: true,
           child: Column(
@@ -68,7 +68,7 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                 width: 100.0,
                 height: 15.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Row(
@@ -143,7 +143,7 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                 width: 100.0,
                 height: 15.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Align(
@@ -171,7 +171,7 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                 width: 100.0,
                 height: 80.0,
                 decoration: BoxDecoration(
-                  color: FlutterFlowTheme.of(context).secondaryBackground,
+                  color: Color(0xFFFAF9F6),
                 ),
               ),
               Container(
@@ -368,7 +368,7 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                             padding: EdgeInsets.all(8.0),
                             iconPadding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            color: Color(0x00092C51),
+                            color: Color(0xFFFAF9F6),
                             textStyle: FlutterFlowTheme.of(context)
                                 .titleSmall
                                 .override(

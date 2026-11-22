@@ -105,6 +105,16 @@ class _InvestorProfileWidgetState extends State<InvestorProfileWidget> {
                               decoration: BoxDecoration(
                                 color: FlutterFlowTheme.of(context)
                                     .secondaryBackground,
+                                boxShadow: [
+                                  BoxShadow(
+                                    blurRadius: 4.0,
+                                    color: Color(0x33000000),
+                                    offset: Offset(
+                                      0.0,
+                                      2.0,
+                                    ),
+                                  )
+                                ],
                                 borderRadius: BorderRadius.circular(16.0),
                               ),
                               child: Column(

@@ -83,6 +83,16 @@ class _EditprofileadminWidgetState extends State<EditprofileadminWidget> {
               height: 420.0,
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 4.0,
+                    color: Color(0x33000000),
+                    offset: Offset(
+                      0.0,
+                      2.0,
+                    ),
+                  )
+                ],
                 borderRadius: BorderRadius.circular(16.0),
               ),
               child: Form(
@@ -219,6 +229,7 @@ class _EditprofileadminWidgetState extends State<EditprofileadminWidget> {
                                     .bodyMedium
                                     .fontStyle,
                               ),
+                              fontSize: 16.0,
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodyMedium
@@ -353,6 +364,7 @@ class _EditprofileadminWidgetState extends State<EditprofileadminWidget> {
                                     .bodyMedium
                                     .fontStyle,
                               ),
+                              fontSize: 16.0,
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodyMedium

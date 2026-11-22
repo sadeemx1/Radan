@@ -61,7 +61,7 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: Colors.white,
+            backgroundColor: Color(0xFFFAF9F6),
             body: Center(
               child: SizedBox(
                 width: 50.0,
@@ -88,7 +88,7 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: Colors.white,
+            backgroundColor: Color(0xFFFAF9F6),
             body: SafeArea(
               top: true,
               child: Stack(
@@ -1381,7 +1381,7 @@ class _SellerProfile2WidgetState extends State<SellerProfile2Widget> {
                       width: double.infinity,
                       height: 70.0,
                       decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).secondaryBackground,
+                        color: Color(0xFFFAF9F6),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.max,

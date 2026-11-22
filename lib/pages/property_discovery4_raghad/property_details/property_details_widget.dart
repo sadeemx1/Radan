@@ -1575,6 +1575,7 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                                 gridViewIndex];
                                         return Container(
                                           width: 80.0,
+                                          height: double.infinity,
                                           decoration: BoxDecoration(
                                             color: Color(0x1D757575),
                                             borderRadius:
@@ -1648,6 +1649,8 @@ class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
                                                         ),
                                                       ),
                                                     ),

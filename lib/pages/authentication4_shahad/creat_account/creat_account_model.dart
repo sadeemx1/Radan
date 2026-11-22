@@ -100,6 +100,10 @@ class CreatAccountModel extends FlutterFlowModel<CreatAccountWidget> {
       choiceChipsValueController?.value?.firstOrNull;
   set choiceChipsValue(String? val) =>
       choiceChipsValueController?.value = val != null ? [val] : [];
+  // State field(s) for TextField widget.
+  FocusNode? textFieldFocusNode5;
+  TextEditingController? textController3;
+  String? Function(BuildContext, String?)? textController3Validator;
   bool isDataUploading_uploadData5if = false;
   FFUploadedFile uploadedLocalFile_uploadData5if =
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
@@ -140,5 +144,7 @@ class CreatAccountModel extends FlutterFlowModel<CreatAccountWidget> {
     textFieldFocusNode4?.dispose();
     confirmPasswordTextController?.dispose();
     textFieldPasswordVisibilityFocusNode4.dispose();
+    textFieldFocusNode5?.dispose();
+    textController3?.dispose();
   }
 }
