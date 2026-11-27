@@ -109,10 +109,10 @@ class _AddPropertyPictureWidgetState extends State<AddPropertyPictureWidget> {
                         FFAppState().propertyLongitude = 0.0;
                         FFAppState().propertyAge = '';
                         FFAppState().propertyArea = 0.0;
-                        FFAppState().roomsCount = 0;
                         FFAppState().bathroomsCount = 0;
                         FFAppState().livingroomsCount = 0;
                         FFAppState().propertyImage = [];
+                        FFAppState().roomsCount = 0;
                         safeSetState(() {});
 
                         context.pushNamed(SellerProfile2Widget.routeName);

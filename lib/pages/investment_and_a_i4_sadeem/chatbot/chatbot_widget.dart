@@ -225,7 +225,12 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                                                       CrossAxisAlignment.end,
                                                   children: [
                                                     AutoSizeText(
-                                                      messageItemItem,
+                                                      valueOrDefault<String>(
+                                                        functions
+                                                            .formatArabicText(
+                                                                messageItemItem),
+                                                        '[messageitem]',
+                                                      ),
                                                       textAlign: TextAlign.end,
                                                       style: FlutterFlowTheme
                                                               .of(context)
@@ -298,6 +303,8 @@ class _ChatbotWidgetState extends State<ChatbotWidget> {
                                 _model.apiChatResult = await AskGeminiCall.call(
                                   prompt:
                                       _model.proTextFieldTextController.text,
+                                  chatMessagesList: FFAppState().chatMessages,
+                                  isBotListList: FFAppState().isBotList,
                                 );
 
                                 await _model.columnController?.animateTo(

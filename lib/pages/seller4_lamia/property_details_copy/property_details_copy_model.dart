@@ -1,18 +1,18 @@
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_google_map.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'property_details_seller_widget.dart' show PropertyDetailsSellerWidget;
+import 'property_details_copy_widget.dart' show PropertyDetailsCopyWidget;
 import 'package:flutter/material.dart';
 
-class PropertyDetailsSellerModel
-    extends FlutterFlowModel<PropertyDetailsSellerWidget> {
+class PropertyDetailsCopyModel
+    extends FlutterFlowModel<PropertyDetailsCopyWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Backend Call - Query Rows] action in PropertyDetailsSeller widget.
+  // Stores action output result for [Backend Call - Query Rows] action in PropertyDetailsCopy widget.
   List<FavoriteRow>? favRows;
-  // Stores action output result for [Backend Call - Insert Row] action in PropertyDetailsSeller widget.
+  // Stores action output result for [Backend Call - Insert Row] action in PropertyDetailsCopy widget.
   FavoriteRow? newFav;
-  // Stores action output result for [Backend Call - Query Rows] action in PropertyDetailsSeller widget.
+  // Stores action output result for [Backend Call - Query Rows] action in PropertyDetailsCopy widget.
   List<FavoriteContainsPropertyRow>? linkRows;
   // State field(s) for PageView widget.
   PageController? pageViewController;

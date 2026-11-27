@@ -11,37 +11,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
-import 'property_details_seller_model.dart';
-export 'property_details_seller_model.dart';
+import 'property_details_copy_model.dart';
+export 'property_details_copy_model.dart';
 
-class PropertyDetailsSellerWidget extends StatefulWidget {
-  const PropertyDetailsSellerWidget({
+class PropertyDetailsCopyWidget extends StatefulWidget {
+  const PropertyDetailsCopyWidget({
     super.key,
     required this.propertyItem,
   });
 
   final PropertyRow? propertyItem;
 
-  static String routeName = 'PropertyDetailsSeller';
-  static String routePath = '/propertyDetailsSeller';
+  static String routeName = 'PropertyDetailsCopy';
+  static String routePath = '/propertyDetailsCopy';
 
   @override
-  State<PropertyDetailsSellerWidget> createState() =>
-      _PropertyDetailsSellerWidgetState();
+  State<PropertyDetailsCopyWidget> createState() =>
+      _PropertyDetailsCopyWidgetState();
 }
 
-class _PropertyDetailsSellerWidgetState
-    extends State<PropertyDetailsSellerWidget> {
-  late PropertyDetailsSellerModel _model;
+class _PropertyDetailsCopyWidgetState extends State<PropertyDetailsCopyWidget> {
+  late PropertyDetailsCopyModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => PropertyDetailsSellerModel());
+    _model = createModel(context, () => PropertyDetailsCopyModel());
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -102,7 +100,7 @@ class _PropertyDetailsSellerWidgetState
       child: Scaffold(
         key: scaffoldKey,
         resizeToAvoidBottomInset: false,
-        backgroundColor: Color(0xFFFAF9F6),
+        backgroundColor: Colors.white,
         body: SafeArea(
           top: true,
           child: Stack(
@@ -113,190 +111,183 @@ class _PropertyDetailsSellerWidgetState
                   children: [
                     Align(
                       alignment: AlignmentDirectional(0.0, -1.0),
-                      child: Container(
-                        width: double.infinity,
-                        height: 260.0,
-                        child: Stack(
-                          children: [
-                            Align(
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: FutureBuilder<List<PropertyImagesRow>>(
-                                future: PropertyImagesTable().queryRows(
-                                  queryFn: (q) => q.eqOrNull(
-                                    'PropertyID',
-                                    widget.propertyItem?.propertyID,
+                      child: Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                        child: Container(
+                          width: double.infinity,
+                          height: 260.0,
+                          child: Stack(
+                            children: [
+                              Align(
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: FutureBuilder<List<PropertyImagesRow>>(
+                                  future: PropertyImagesTable().queryRows(
+                                    queryFn: (q) => q.eqOrNull(
+                                      'PropertyID',
+                                      widget.propertyItem?.propertyID,
+                                    ),
                                   ),
-                                ),
-                                builder: (context, snapshot) {
-                                  // Customize what your widget looks like when it's loading.
-                                  if (!snapshot.hasData) {
-                                    return Center(
-                                      child: SizedBox(
-                                        width: 50.0,
-                                        height: 50.0,
-                                        child: CircularProgressIndicator(
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                            FlutterFlowTheme.of(context)
-                                                .primary,
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                  List<PropertyImagesRow>
-                                      pageViewPropertyImagesRowList =
-                                      snapshot.data!;
-
-                                  return Container(
-                                    width:
-                                        MediaQuery.sizeOf(context).width * 1.0,
-                                    height:
-                                        MediaQuery.sizeOf(context).height * 0.3,
-                                    child: Stack(
-                                      children: [
-                                        PageView.builder(
-                                          controller: _model
-                                                  .pageViewController ??=
-                                              PageController(
-                                                  initialPage: max(
-                                                      0,
-                                                      min(
-                                                          0,
-                                                          pageViewPropertyImagesRowList
-                                                                  .length -
-                                                              1))),
-                                          scrollDirection: Axis.horizontal,
-                                          itemCount:
-                                              pageViewPropertyImagesRowList
-                                                  .length,
-                                          itemBuilder:
-                                              (context, pageViewIndex) {
-                                            final pageViewPropertyImagesRow =
-                                                pageViewPropertyImagesRowList[
-                                                    pageViewIndex];
-                                            return Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(
-                                                      0.0, 0.0, 0.0, 33.0),
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(8.0),
-                                                child: Image.network(
-                                                  valueOrDefault<String>(
-                                                    pageViewPropertyImagesRow
-                                                        .imageID,
-                                                    'https://png.pngtree.com/thumb_back/fh260/background/20231006/pngtree-stunning-3d-render-of-a-real-estate-house-in-a-luxurious-image_13531406.png',
-                                                  ),
-                                                  width:
-                                                      MediaQuery.sizeOf(context)
-                                                              .width *
-                                                          1.0,
-                                                  height:
-                                                      MediaQuery.sizeOf(context)
-                                                              .height *
-                                                          0.7,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                        ),
-                                        Align(
-                                          alignment:
-                                              AlignmentDirectional(0.0, 1.0),
-                                          child: Padding(
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 0.0, 16.0),
-                                            child: smooth_page_indicator
-                                                .SmoothPageIndicator(
-                                              controller: _model
-                                                      .pageViewController ??=
-                                                  PageController(
-                                                      initialPage: max(
-                                                          0,
-                                                          min(
-                                                              0,
-                                                              pageViewPropertyImagesRowList
-                                                                      .length -
-                                                                  1))),
-                                              count:
-                                                  pageViewPropertyImagesRowList
-                                                      .length,
-                                              axisDirection: Axis.horizontal,
-                                              onDotClicked: (i) async {
-                                                await _model.pageViewController!
-                                                    .animateToPage(
-                                                  i,
-                                                  duration: Duration(
-                                                      milliseconds: 500),
-                                                  curve: Curves.ease,
-                                                );
-                                                safeSetState(() {});
-                                              },
-                                              effect: smooth_page_indicator
-                                                  .SlideEffect(
-                                                spacing: 8.0,
-                                                radius: 8.0,
-                                                dotWidth: 8.0,
-                                                dotHeight: 8.0,
-                                                dotColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .accent1,
-                                                activeDotColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primary,
-                                                paintStyle: PaintingStyle.fill,
-                                              ),
+                                  builder: (context, snapshot) {
+                                    // Customize what your widget looks like when it's loading.
+                                    if (!snapshot.hasData) {
+                                      return Center(
+                                        child: SizedBox(
+                                          width: 50.0,
+                                          height: 50.0,
+                                          child: CircularProgressIndicator(
+                                            valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                              FlutterFlowTheme.of(context)
+                                                  .primary,
                                             ),
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                            Align(
-                              alignment: AlignmentDirectional(0.0, -1.0),
-                              child: Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 45.0, 16.0, 0.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Container(
-                                      width: 40.0,
-                                      height: 40.0,
-                                      decoration: BoxDecoration(
-                                        color: Color(0x33000000),
-                                        borderRadius:
-                                            BorderRadius.circular(20.0),
+                                      );
+                                    }
+                                    List<PropertyImagesRow>
+                                        pageViewPropertyImagesRowList =
+                                        snapshot.data!;
+
+                                    return Container(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          1.0,
+                                      child: Stack(
+                                        children: [
+                                          PageView.builder(
+                                            controller: _model
+                                                    .pageViewController ??=
+                                                PageController(
+                                                    initialPage: max(
+                                                        0,
+                                                        min(
+                                                            0,
+                                                            pageViewPropertyImagesRowList
+                                                                    .length -
+                                                                1))),
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount:
+                                                pageViewPropertyImagesRowList
+                                                    .length,
+                                            itemBuilder:
+                                                (context, pageViewIndex) {
+                                              final pageViewPropertyImagesRow =
+                                                  pageViewPropertyImagesRowList[
+                                                      pageViewIndex];
+                                              return Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        0.0, 0.0, 0.0, 31.0),
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          8.0),
+                                                  child: Image.network(
+                                                    valueOrDefault<String>(
+                                                      pageViewPropertyImagesRow
+                                                          .imageID,
+                                                      'https://png.pngtree.com/thumb_back/fh260/background/20231006/pngtree-stunning-3d-render-of-a-real-estate-house-in-a-luxurious-image_13531406.png',
+                                                    ),
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(0.0, 1.0),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      0.0, 0.0, 0.0, 16.0),
+                                              child: smooth_page_indicator
+                                                  .SmoothPageIndicator(
+                                                controller: _model
+                                                        .pageViewController ??=
+                                                    PageController(
+                                                        initialPage: max(
+                                                            0,
+                                                            min(
+                                                                0,
+                                                                pageViewPropertyImagesRowList
+                                                                        .length -
+                                                                    1))),
+                                                count:
+                                                    pageViewPropertyImagesRowList
+                                                        .length,
+                                                axisDirection: Axis.horizontal,
+                                                onDotClicked: (i) async {
+                                                  await _model
+                                                      .pageViewController!
+                                                      .animateToPage(
+                                                    i,
+                                                    duration: Duration(
+                                                        milliseconds: 500),
+                                                    curve: Curves.ease,
+                                                  );
+                                                  safeSetState(() {});
+                                                },
+                                                effect: smooth_page_indicator
+                                                    .SlideEffect(
+                                                  spacing: 8.0,
+                                                  radius: 8.0,
+                                                  dotWidth: 8.0,
+                                                  dotHeight: 8.0,
+                                                  dotColor: Color(0x4C000000),
+                                                  activeDotColor: Colors.black,
+                                                  paintStyle:
+                                                      PaintingStyle.fill,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      child: InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          context.safePop();
-                                        },
-                                        child: Icon(
-                                          Icons.arrow_back,
-                                          color: FlutterFlowTheme.of(context)
-                                              .primaryText,
-                                          size: 24.0,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                    );
+                                  },
                                 ),
                               ),
-                            ),
-                          ],
+                              Align(
+                                alignment: AlignmentDirectional(0.0, -1.0),
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 45.0, 16.0, 0.0),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Container(
+                                        width: 40.0,
+                                        height: 40.0,
+                                        decoration: BoxDecoration(
+                                          color: Color(0x33000000),
+                                          borderRadius:
+                                              BorderRadius.circular(20.0),
+                                        ),
+                                        child: InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            context.safePop();
+                                          },
+                                          child: Icon(
+                                            Icons.arrow_back,
+                                            color: FlutterFlowTheme.of(context)
+                                                .primaryText,
+                                            size: 24.0,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -306,7 +297,7 @@ class _PropertyDetailsSellerWidgetState
                       child: Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: Color(0xFFFAF9F6),
+                          color: Colors.white,
                         ),
                         child: SingleChildScrollView(
                           child: Column(
@@ -435,39 +426,59 @@ class _PropertyDetailsSellerWidgetState
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      Align(
-                                        alignment:
-                                            AlignmentDirectional(1.0, -1.0),
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 3.0, 0.0),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(0.0),
-                                            child: Image.asset(
-                                              'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
-                                              width: 13.0,
-                                              height: 13.0,
-                                              fit: BoxFit.cover,
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional(1.0, -1.0),
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 0.0, 3.0, 0.0),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(0.0),
+                                              child: Image.asset(
+                                                'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
+                                                width: 13.0,
+                                                height: 13.0,
+                                                fit: BoxFit.cover,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      Text(
-                                        valueOrDefault<String>(
-                                          formatNumber(
-                                            widget.propertyItem?.monthlyRent,
-                                            formatType: FormatType.decimal,
-                                            decimalType:
-                                                DecimalType.periodDecimal,
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
+                                        Text(
+                                          valueOrDefault<String>(
+                                            formatNumber(
+                                              widget.propertyItem?.monthlyRent,
+                                              formatType: FormatType.decimal,
+                                              decimalType:
+                                                  DecimalType.periodDecimal,
+                                            ),
+                                            '0.0',
                                           ),
-                                          '0.0',
-                                        ),
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              font: GoogleFonts.inter(
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color: Color(0xFF565656),
+                                                fontSize: 11.0,
+                                                letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -477,9 +488,18 @@ class _PropertyDetailsSellerWidgetState
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFF565656),
-                                              fontSize: 11.0,
-                                              letterSpacing: 0.0,
+                                        ),
+                                    ],
+                                  ),
+                                  if ((widget.propertyItem?.monthlyRent !=
+                                          0.0) &&
+                                      (widget.propertyItem?.type != 'أرض'))
+                                    Text(
+                                      ': الإيجار الشهري',
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
@@ -489,15 +509,9 @@ class _PropertyDetailsSellerWidgetState
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    ': الإيجار الشهري',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
+                                            color: Color(0xFF565656),
+                                            fontSize: 11.0,
+                                            letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -507,19 +521,7 @@ class _PropertyDetailsSellerWidgetState
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFF565656),
-                                          fontSize: 11.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
+                                    ),
                                   Flexible(
                                     child: Align(
                                       alignment: AlignmentDirectional(1.0, 0.0),
@@ -569,136 +571,16 @@ class _PropertyDetailsSellerWidgetState
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      Align(
-                                        alignment:
-                                            AlignmentDirectional(1.0, -1.0),
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 3.0, 0.0),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(0.0),
-                                            child: Image.asset(
-                                              'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
-                                              width: 13.0,
-                                              height: 13.0,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Text(
-                                        formatNumber(
-                                          widget.propertyItem!.rehabCost!,
-                                          formatType: FormatType.decimal,
-                                          decimalType:
-                                              DecimalType.periodDecimal,
-                                        ),
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                              color: Color(0xFF565656),
-                                              fontSize: 11.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontStyle,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    ': تكلفة الترميم المتوقعة',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFF565656),
-                                          fontSize: 11.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 2.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      children: [
-                                        Text(
-                                          'سنويًا',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color: Color(0xFF565656),
-                                                fontSize: 11.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                        ),
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
                                         Align(
                                           alignment:
                                               AlignmentDirectional(1.0, -1.0),
                                           child: Padding(
                                             padding:
                                                 EdgeInsetsDirectional.fromSTEB(
-                                                    5.0, 0.0, 3.0, 0.0),
+                                                    0.0, 0.0, 3.0, 0.0),
                                             child: ClipRRect(
                                               borderRadius:
                                                   BorderRadius.circular(0.0),
@@ -711,9 +593,12 @@ class _PropertyDetailsSellerWidgetState
                                             ),
                                           ),
                                         ),
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
                                         Text(
                                           formatNumber(
-                                            widget.propertyItem!.opEx!,
+                                            widget.propertyItem!.rehabCost!,
                                             formatType: FormatType.decimal,
                                             decimalType:
                                                 DecimalType.periodDecimal,
@@ -746,10 +631,13 @@ class _PropertyDetailsSellerWidgetState
                                                         .fontStyle,
                                               ),
                                         ),
-                                      ],
-                                    ),
+                                    ],
+                                  ),
+                                  if ((widget.propertyItem?.monthlyRent !=
+                                          0.0) &&
+                                      (widget.propertyItem?.type != 'أرض'))
                                     Text(
-                                      ': مصاريف الصيانة المتوقعة',
+                                      ': تكلفة الترميم المتوقعة',
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -776,6 +664,197 @@ class _PropertyDetailsSellerWidgetState
                                                     .fontStyle,
                                           ),
                                     ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 6.0, 0.0),
+                                      child: Text(
+                                        valueOrDefault<String>(
+                                          widget.propertyItem?.type,
+                                          'نوع العقار',
+                                        ),
+                                        textAlign: TextAlign.end,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional(1.0, 0.0),
+                                    child: Icon(
+                                      Icons.home_work,
+                                      color:
+                                          FlutterFlowTheme.of(context).blueDark,
+                                      size: 24.0,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 2.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        if ((widget.propertyItem
+                                                    ?.monthlyRent !=
+                                                0.0) &&
+                                            (widget.propertyItem?.type !=
+                                                'أرض'))
+                                          Text(
+                                            'سنويًا',
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.inter(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF565656),
+                                                  fontSize: 11.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                        if ((widget.propertyItem
+                                                    ?.monthlyRent !=
+                                                0.0) &&
+                                            (widget.propertyItem?.type !=
+                                                'أرض'))
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(1.0, -1.0),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(5.0, 0.0, 3.0, 0.0),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(0.0),
+                                                child: Image.asset(
+                                                  'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
+                                                  width: 13.0,
+                                                  height: 13.0,
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        if ((widget.propertyItem
+                                                    ?.monthlyRent !=
+                                                0.0) &&
+                                            (widget.propertyItem?.type !=
+                                                'أرض'))
+                                          Text(
+                                            formatNumber(
+                                              widget.propertyItem!.opEx!,
+                                              formatType: FormatType.decimal,
+                                              decimalType:
+                                                  DecimalType.periodDecimal,
+                                            ),
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.inter(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF565656),
+                                                  fontSize: 11.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                      ],
+                                    ),
+                                    if ((widget.propertyItem?.monthlyRent !=
+                                            0.0) &&
+                                        (widget.propertyItem?.type != 'أرض'))
+                                      Text(
+                                        ': مصاريف الصيانة المتوقعة',
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF565656),
+                                              fontSize: 11.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
                                   ],
                                 ),
                               ),
@@ -786,21 +865,29 @@ class _PropertyDetailsSellerWidgetState
                                   mainAxisSize: MainAxisSize.max,
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    Icon(
-                                      Icons.trending_up_rounded,
-                                      color: Color(0xFF28AF60),
-                                      size: 16.0,
-                                    ),
+                                    if ((widget.propertyItem?.monthlyRent !=
+                                            0.0) &&
+                                        (widget.propertyItem?.type != 'أرض'))
+                                      Icon(
+                                        Icons.trending_up_rounded,
+                                        color: Color(0xFF28AF60),
+                                        size: 16.0,
+                                      ),
                                     Text(
                                       valueOrDefault<String>(
-                                        formatNumber(
-                                          widget.propertyItem?.roi,
-                                          formatType: FormatType.decimal,
-                                          decimalType:
-                                              DecimalType.periodDecimal,
-                                        ),
+                                        (widget.propertyItem?.type == 'ارض') &&
+                                                (widget.propertyItem
+                                                        ?.monthlyRent ==
+                                                    0.0)
+                                            ? 'لا يوجد (أرض غير مؤجرة)'
+                                            : valueOrDefault<String>(
+                                                widget.propertyItem?.roi
+                                                    ?.toString(),
+                                                '0',
+                                              ),
                                         '0',
                                       ),
+                                      maxLines: 1,
                                       style: FlutterFlowTheme.of(context)
                                           .bodySmall
                                           .override(
@@ -811,8 +898,22 @@ class _PropertyDetailsSellerWidgetState
                                                       .bodySmall
                                                       .fontStyle,
                                             ),
-                                            color: Color(0xFF28AF60),
-                                            fontSize: 15.0,
+                                            color:
+                                                (widget.propertyItem?.type ==
+                                                            'ارض') &&
+                                                        (widget.propertyItem
+                                                                ?.monthlyRent ==
+                                                            0.0)
+                                                    ? Color(0x6E000000)
+                                                    : Color(0xFF0FC000),
+                                            fontSize:
+                                                (widget.propertyItem?.type ==
+                                                            'ارض') &&
+                                                        (widget.propertyItem
+                                                                ?.monthlyRent ==
+                                                            0.0)
+                                                    ? 13.0
+                                                    : 14.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.bold,
                                             fontStyle:
@@ -821,12 +922,27 @@ class _PropertyDetailsSellerWidgetState
                                                     .fontStyle,
                                           ),
                                     ),
-                                    Text(
-                                      '%',
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.inter(
+                                    if ((widget.propertyItem?.monthlyRent !=
+                                            0.0) &&
+                                        (widget.propertyItem?.type != 'أرض'))
+                                      Text(
+                                        '%',
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF28AF60),
+                                              fontSize: 15.0,
+                                              letterSpacing: 0.0,
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
@@ -836,19 +952,7 @@ class _PropertyDetailsSellerWidgetState
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
-                                            color: Color(0xFF28AF60),
-                                            fontSize: 15.0,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                    ),
+                                      ),
                                     Text(
                                       'العائد على الاستثمار',
                                       style: FlutterFlowTheme.of(context)
@@ -1050,7 +1154,7 @@ class _PropertyDetailsSellerWidgetState
                                                 child: Text(
                                                   valueOrDefault<String>(
                                                     widget.propertyItem
-                                                        ?.numOfLivingrooms
+                                                        ?.numOfRooms
                                                         ?.toString(),
                                                     '0',
                                                   ),
@@ -1242,14 +1346,15 @@ class _PropertyDetailsSellerWidgetState
                                 ),
                               ),
                               Align(
-                                alignment: AlignmentDirectional(1.0, -1.0),
+                                alignment: AlignmentDirectional(1.0, 0.0),
                                 child: Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 3.0),
                                   child: Text(
                                     valueOrDefault<String>(
-                                      widget.propertyItem?.description,
-                                      'لا يوجد وصف متوفر لهذا العقار',
+                                      functions.formatArabicText(
+                                          widget.propertyItem!.description!),
+                                      'لا يوجد وصف للعقار',
                                     ),
                                     textAlign: TextAlign.end,
                                     style: FlutterFlowTheme.of(context)
@@ -1449,7 +1554,7 @@ class _PropertyDetailsSellerWidgetState
                                 width: 350.0,
                                 height: 170.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFFAF9F6),
+                                  color: Colors.white,
                                 ),
                                 child: FutureBuilder<
                                     List<PropertyServicesViewRow>>(
@@ -1485,7 +1590,7 @@ class _PropertyDetailsSellerWidgetState
                                       gridDelegate:
                                           SliverGridDelegateWithFixedCrossAxisCount(
                                         crossAxisCount: 2,
-                                        crossAxisSpacing: 20.0,
+                                        crossAxisSpacing: 10.0,
                                         mainAxisSpacing: 10.0,
                                         childAspectRatio: 2.0,
                                       ),
@@ -1499,6 +1604,7 @@ class _PropertyDetailsSellerWidgetState
                                                 gridViewIndex];
                                         return Container(
                                           width: 80.0,
+                                          height: 100.0,
                                           decoration: BoxDecoration(
                                             color: Color(0x1D757575),
                                             borderRadius:
@@ -1530,9 +1636,9 @@ class _PropertyDetailsSellerWidgetState
                                                         padding:
                                                             EdgeInsetsDirectional
                                                                 .fromSTEB(
-                                                                    0.0,
+                                                                    4.0,
                                                                     2.0,
-                                                                    9.0,
+                                                                    4.0,
                                                                     0.0),
                                                         child: Text(
                                                           valueOrDefault<
@@ -1543,7 +1649,7 @@ class _PropertyDetailsSellerWidgetState
                                                           ),
                                                           textAlign:
                                                               TextAlign.end,
-                                                          maxLines: 1,
+                                                          maxLines: 2,
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .bodyMedium
@@ -1561,7 +1667,7 @@ class _PropertyDetailsSellerWidgetState
                                                                 ),
                                                                 color: Color(
                                                                     0xC5000000),
-                                                                fontSize: 12.0,
+                                                                fontSize: 10.0,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight:
@@ -1572,6 +1678,8 @@ class _PropertyDetailsSellerWidgetState
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
+                                                          overflow: TextOverflow
+                                                              .visible,
                                                         ),
                                                       ),
                                                     ),
@@ -1594,7 +1702,7 @@ class _PropertyDetailsSellerWidgetState
                                                               .fromSTEB(
                                                                   0.0,
                                                                   0.0,
-                                                                  9.0,
+                                                                  4.0,
                                                                   0.0),
                                                       child: Text(
                                                         valueOrDefault<String>(
@@ -1639,81 +1747,106 @@ class _PropertyDetailsSellerWidgetState
                                                   ),
                                                 ],
                                               ),
-                                              Row(
-                                                mainAxisSize: MainAxisSize.max,
-                                                mainAxisAlignment:
-                                                    (FFMainAxisAlignment.end)
-                                                        .flutterValue,
-                                                crossAxisAlignment:
-                                                    (FFCrossAxisAlignment
-                                                            .center)
-                                                        .flutterValue,
-                                                textBaseline:
-                                                    TextBaseline.alphabetic,
-                                                children: [
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 0.0,
-                                                                5.0, 0.0),
-                                                    child: Text(
-                                                      'كم',
-                                                      maxLines: 1,
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .inter(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                            color: Color(
-                                                                0xCE565656),
-                                                            fontSize: 11.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                    ),
-                                                  ),
-                                                  Align(
-                                                    alignment:
-                                                        AlignmentDirectional(
-                                                            1.0, 0.0),
-                                                    child: Padding(
+                                              Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        0.0, 0.0, 4.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  mainAxisAlignment:
+                                                      (FFMainAxisAlignment.end)
+                                                          .flutterValue,
+                                                  crossAxisAlignment:
+                                                      (FFCrossAxisAlignment
+                                                              .center)
+                                                          .flutterValue,
+                                                  textBaseline:
+                                                      TextBaseline.alphabetic,
+                                                  children: [
+                                                    Padding(
                                                       padding:
                                                           EdgeInsetsDirectional
                                                               .fromSTEB(
                                                                   0.0,
                                                                   0.0,
-                                                                  9.0,
+                                                                  5.0,
                                                                   0.0),
                                                       child: Text(
-                                                        valueOrDefault<String>(
-                                                          gridViewPropertyServicesViewRow
-                                                              .distance
-                                                              ?.toString(),
-                                                          '0',
-                                                        ),
+                                                        'كم',
                                                         maxLines: 1,
-                                                        style: FlutterFlowTheme
-                                                                .of(context)
-                                                            .bodyMedium
-                                                            .override(
-                                                              font: GoogleFonts
-                                                                  .inter(
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: Color(
+                                                                      0xCE565656),
+                                                                  fontSize: 9.5,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                      ),
+                                                    ),
+                                                    Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              1.0, 0.0),
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    0.0,
+                                                                    9.0,
+                                                                    0.0),
+                                                        child: Text(
+                                                          valueOrDefault<
+                                                              String>(
+                                                            gridViewPropertyServicesViewRow
+                                                                .distance
+                                                                ?.toString(),
+                                                            '0',
+                                                          ),
+                                                          maxLines: 1,
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: Color(
+                                                                    0xCE565656),
+                                                                fontSize: 9.5,
+                                                                letterSpacing:
+                                                                    0.0,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500,
@@ -1722,24 +1855,11 @@ class _PropertyDetailsSellerWidgetState
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
-                                                              color: Color(
-                                                                  0xCE565656),
-                                                              fontSize: 11.0,
-                                                              letterSpacing:
-                                                                  0.0,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -1749,72 +1869,69 @@ class _PropertyDetailsSellerWidgetState
                                   },
                                 ),
                               ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 10.0, 0.0, 0.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 7.0, 0.0, 0.0),
+                                        child: Container(
+                                          width:
+                                              MediaQuery.sizeOf(context).width *
+                                                  1.0,
+                                          height: 1.0,
+                                          decoration: BoxDecoration(
+                                            color: Color(0xFFD7D5D5),
+                                            borderRadius:
+                                                BorderRadius.circular(24.0),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                width: double.infinity,
+                                height: 120.0,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                ),
+                              ),
+                              Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    (FFMainAxisAlignment.center).flutterValue,
+                                children: [
+                                  Expanded(
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 7.0, 0.0, 0.0),
+                                      child: Container(
+                                        width:
+                                            MediaQuery.sizeOf(context).width *
+                                                1.0,
+                                        height: 1.0,
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFFD7D5D5),
+                                          borderRadius:
+                                              BorderRadius.circular(24.0),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: 350.0,
-                      height: 100.0,
-                      decoration: BoxDecoration(
-                        color: Color(0xFFFAF9F6),
-                      ),
-                    ),
                   ],
-                ),
-              ),
-              Align(
-                alignment: AlignmentDirectional(0.0, 1.0),
-                child: PointerInterceptor(
-                  intercepting: isWeb,
-                  child: FutureBuilder<List<SellerRow>>(
-                    future: SellerTable().querySingleRow(
-                      queryFn: (q) => q.eqOrNull(
-                        'SellerID',
-                        widget.propertyItem?.sellerID,
-                      ),
-                    ),
-                    builder: (context, snapshot) {
-                      // Customize what your widget looks like when it's loading.
-                      if (!snapshot.hasData) {
-                        return Center(
-                          child: SizedBox(
-                            width: 50.0,
-                            height: 50.0,
-                            child: CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                FlutterFlowTheme.of(context).primary,
-                              ),
-                            ),
-                          ),
-                        );
-                      }
-                      List<SellerRow> containerSellerRowList = snapshot.data!;
-
-                      final containerSellerRow =
-                          containerSellerRowList.isNotEmpty
-                              ? containerSellerRowList.first
-                              : null;
-
-                      return Container(
-                        height: 80.0,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                              blurRadius: 4.0,
-                              color: Color(0x33000000),
-                              offset: Offset(
-                                0.0,
-                                2.0,
-                              ),
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                  ),
                 ),
               ),
             ],

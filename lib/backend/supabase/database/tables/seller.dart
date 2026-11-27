@@ -20,8 +20,8 @@ class SellerRow extends SupabaseDataRow {
   String get name => getField<String>('Name')!;
   set name(String value) => setField<String>('Name', value);
 
-  int? get phoneNum => getField<int>('PhoneNum');
-  set phoneNum(int? value) => setField<int>('PhoneNum', value);
+  int get phoneNum => getField<int>('PhoneNum')!;
+  set phoneNum(int value) => setField<int>('PhoneNum', value);
 
   String get email => getField<String>('Email')!;
   set email(String value) => setField<String>('Email', value);

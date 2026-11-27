@@ -56,7 +56,7 @@ class _PendingReviewWidgetState extends State<PendingReviewWidget> {
                 borderRadius: BorderRadius.circular(8.0),
                 child: Image.asset(
                   'assets/images/Screenshot_(221).png',
-                  width: 402.0,
+                  width: double.infinity,
                   height: double.infinity,
                   fit: BoxFit.cover,
                 ),
@@ -69,7 +69,7 @@ class _PendingReviewWidgetState extends State<PendingReviewWidget> {
                 child: Container(
                   decoration: BoxDecoration(),
                   child: Container(
-                    width: 397.3,
+                    width: double.infinity,
                     height: 630.0,
                     decoration: BoxDecoration(
                       color: Color(0xFFFAF9F6),

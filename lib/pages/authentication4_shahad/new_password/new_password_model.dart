@@ -27,7 +27,7 @@ class NewPasswordModel extends FlutterFlowModel<NewPasswordWidget> {
     if (!RegExp(
             '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[#@\$!%*?&_-])[A-Za-z\\d#@\$!%*?&_-]{8,}\$')
         .hasMatch(val)) {
-      return 'يجب أن تحتوي كلمة المرور على 8 خانات على الاقل, وحرف كبير, وحرف صغير , وارقام, ورمز خاص';
+      return 'يرجى تعبيئة 8 خانات, وحرف كبير وصغير وارقام ورمز ';
     }
     return null;
   }

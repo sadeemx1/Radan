@@ -102,7 +102,7 @@ class _DelWidgetState extends State<DelWidget> {
                       child: Container(
                         height: 46.0,
                         decoration: BoxDecoration(
-                          color: Color(0xFFF2F2F7),
+                          color: Color(0xFFD9D9D9),
                           borderRadius: BorderRadius.circular(12.0),
                           shape: BoxShape.rectangle,
                         ),

@@ -3,6 +3,7 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -233,42 +234,56 @@ class _SellerProfileInvestorViewWidgetState
                                   ),
                             ),
                           ),
-                          Container(
-                            width: 320.0,
-                            height: 90.0,
-                            decoration: BoxDecoration(
-                              color: Color(0x00FFFFFF),
-                              borderRadius: BorderRadius.circular(18.0),
-                              border: Border.all(
-                                color: Color(0x21332D5F),
+                          if (sellerProfileInvestorViewSellerRow?.bio != null &&
+                              sellerProfileInvestorViewSellerRow?.bio != '')
+                            Container(
+                              width: 340.0,
+                              height: 120.0,
+                              decoration: BoxDecoration(
+                                color: Color(0x00FFFFFF),
+                                borderRadius: BorderRadius.circular(18.0),
+                                border: Border.all(
+                                  color: Color(0x21332D5F),
+                                ),
+                              ),
+                              child: Visibility(
+                                visible: sellerProfileInvestorViewSellerRow
+                                            ?.bio !=
+                                        null &&
+                                    sellerProfileInvestorViewSellerRow?.bio !=
+                                        '',
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      9.0, 4.0, 9.0, 3.0),
+                                  child: Text(
+                                    functions.formatArabicText(
+                                        sellerProfileInvestorViewSellerRow!
+                                            .bio!),
+                                    textAlign: TextAlign.end,
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w600,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          color: FlutterFlowTheme.of(context)
+                                              .blueDark,
+                                          fontSize: 11.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                ),
                               ),
                             ),
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  9.0, 4.0, 9.0, 3.0),
-                              child: Text(
-                                sellerProfileInvestorViewSellerRow!.bio!,
-                                textAlign: TextAlign.end,
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.w500,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
-                                      ),
-                                      color: Colors.black,
-                                      fontSize: 13.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                              ),
-                            ),
-                          ),
                           Row(
                             mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment:
@@ -301,7 +316,7 @@ class _SellerProfileInvestorViewWidgetState
                                                   .eqOrNull(
                                                     'SellerID',
                                                     sellerProfileInvestorViewSellerRow
-                                                        .sellerID,
+                                                        ?.sellerID,
                                                   )
                                                   .eqOrNull(
                                                     'Status',
@@ -429,7 +444,7 @@ class _SellerProfileInvestorViewWidgetState
                                                   .eqOrNull(
                                                     'SellerID',
                                                     sellerProfileInvestorViewSellerRow
-                                                        .sellerID,
+                                                        ?.sellerID,
                                                   )
                                                   .eqOrNull(
                                                     'Status',
@@ -567,7 +582,7 @@ class _SellerProfileInvestorViewWidgetState
                             future: PropertyTable().queryRows(
                               queryFn: (q) => q.eqOrNull(
                                 'SellerID',
-                                sellerProfileInvestorViewSellerRow.sellerID,
+                                sellerProfileInvestorViewSellerRow?.sellerID,
                               ),
                             ),
                             builder: (context, snapshot) {
@@ -731,7 +746,7 @@ class _SellerProfileInvestorViewWidgetState
                                                             q.eqOrNull(
                                                           'SellerID',
                                                           sellerProfileInvestorViewSellerRow
-                                                              .sellerID,
+                                                              ?.sellerID,
                                                         ),
                                                       ),
                                                       builder:
@@ -790,7 +805,7 @@ class _SellerProfileInvestorViewWidgetState
                                                                     q.eqOrNull(
                                                                   'SellerID',
                                                                   sellerProfileInvestorViewSellerRow
-                                                                      .sellerID,
+                                                                      ?.sellerID,
                                                                 ),
                                                               ),
                                                               builder: (context,
@@ -1170,20 +1185,45 @@ class _SellerProfileInvestorViewWidgetState
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.end,
                                                 children: [
-                                                  Icon(
-                                                    Icons.trending_up_rounded,
-                                                    color: Color(0xFF28AF60),
-                                                    size: 14.0,
-                                                  ),
-                                                  Text(
-                                                    gridViewPropertyRow.roi!
-                                                        .toString(),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodySmall
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
+                                                  if ((gridViewPropertyRow
+                                                              .type !=
+                                                          'ارض') &&
+                                                      (gridViewPropertyRow
+                                                              .monthlyRent !=
+                                                          0.0))
+                                                    Icon(
+                                                      Icons.trending_up_rounded,
+                                                      color: Color(0xFF28AF60),
+                                                      size: 14.0,
+                                                    ),
+                                                  if ((gridViewPropertyRow
+                                                              .type !=
+                                                          'ارض') &&
+                                                      (gridViewPropertyRow
+                                                              .monthlyRent !=
+                                                          0.0))
+                                                    Text(
+                                                      gridViewPropertyRow.roi!
+                                                          .toString(),
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .bodySmall
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .inter(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                            ),
+                                                            color: Color(
+                                                                0xFF28AF60),
+                                                            fontSize: 10.0,
+                                                            letterSpacing: 0.0,
                                                             fontWeight:
                                                                 FontWeight.bold,
                                                             fontStyle:
@@ -1192,62 +1232,73 @@ class _SellerProfileInvestorViewWidgetState
                                                                     .bodySmall
                                                                     .fontStyle,
                                                           ),
-                                                          color:
-                                                              Color(0xFF28AF60),
-                                                          fontSize: 10.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                  Text(
-                                                    '%',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
-                                                            fontWeight:
-                                                                FlutterFlowTheme.of(
+                                                    ),
+                                                  if ((gridViewPropertyRow
+                                                              .type !=
+                                                          'ارض') &&
+                                                      (gridViewPropertyRow
+                                                              .monthlyRent !=
+                                                          0.0))
+                                                    Text(
+                                                      '%',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: Color(
+                                                                    0xFF28AF60),
+                                                                fontSize: 11.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontWeight,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
+                                                                fontStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontStyle,
-                                                          ),
-                                                          color:
-                                                              Color(0xFF28AF60),
-                                                          fontSize: 11.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                  Text(
-                                                    ':العائد على الاستثمار',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodySmall
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
+                                                              ),
+                                                    ),
+                                                  if ((gridViewPropertyRow
+                                                              .type !=
+                                                          'ارض') &&
+                                                      (gridViewPropertyRow
+                                                              .monthlyRent !=
+                                                          0.0))
+                                                    Text(
+                                                      ':العائد على الاستثمار',
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .bodySmall
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .inter(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodySmall
+                                                                      .fontStyle,
+                                                            ),
+                                                            color: Colors.black,
+                                                            fontSize: 10.0,
+                                                            letterSpacing: 0.0,
                                                             fontWeight:
                                                                 FontWeight.bold,
                                                             fontStyle:
@@ -1256,18 +1307,7 @@ class _SellerProfileInvestorViewWidgetState
                                                                     .bodySmall
                                                                     .fontStyle,
                                                           ),
-                                                          color: Colors.black,
-                                                          fontSize: 10.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodySmall
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
+                                                    ),
                                                 ].divide(SizedBox(width: 4.0)),
                                               ),
                                             ),
@@ -1314,7 +1354,7 @@ class _SellerProfileInvestorViewWidgetState
                                 child: FFButtonWidget(
                                   onPressed: () async {
                                     await launchURL(
-                                        'https://wa.me/${sellerProfileInvestorViewSellerRow.phoneNum?.toString()}');
+                                        'https://wa.me/${sellerProfileInvestorViewSellerRow?.phoneNum.toString()}');
                                   },
                                   text: 'واتساب',
                                   icon: Icon(
@@ -1366,9 +1406,8 @@ class _SellerProfileInvestorViewWidgetState
                                   onPressed: () async {
                                     await launchUrl(Uri(
                                       scheme: 'tel',
-                                      path: sellerProfileInvestorViewSellerRow
-                                          .phoneNum!
-                                          .toString(),
+                                      path:
+                                          '0${sellerProfileInvestorViewSellerRow?.phoneNum.toString()}',
                                     ));
                                   },
                                   text: 'اتصال',

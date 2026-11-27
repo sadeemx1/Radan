@@ -245,12 +245,8 @@ class _PropertyDetailsRecommendtionWidgetState
                                                 radius: 8.0,
                                                 dotWidth: 8.0,
                                                 dotHeight: 8.0,
-                                                dotColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .accent1,
-                                                activeDotColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primary,
+                                                dotColor: Color(0x4C000000),
+                                                activeDotColor: Colors.black,
                                                 paintStyle: PaintingStyle.fill,
                                               ),
                                             ),
@@ -567,39 +563,59 @@ class _PropertyDetailsRecommendtionWidgetState
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      Align(
-                                        alignment:
-                                            AlignmentDirectional(1.0, -1.0),
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 3.0, 0.0),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(0.0),
-                                            child: Image.asset(
-                                              'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
-                                              width: 13.0,
-                                              height: 13.0,
-                                              fit: BoxFit.cover,
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
+                                        Align(
+                                          alignment:
+                                              AlignmentDirectional(1.0, -1.0),
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 0.0, 3.0, 0.0),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(0.0),
+                                              child: Image.asset(
+                                                'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
+                                                width: 13.0,
+                                                height: 13.0,
+                                                fit: BoxFit.cover,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      Text(
-                                        valueOrDefault<String>(
-                                          formatNumber(
-                                            widget.propertyItem?.monthlyRent,
-                                            formatType: FormatType.decimal,
-                                            decimalType:
-                                                DecimalType.periodDecimal,
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
+                                        Text(
+                                          valueOrDefault<String>(
+                                            formatNumber(
+                                              widget.propertyItem?.monthlyRent,
+                                              formatType: FormatType.decimal,
+                                              decimalType:
+                                                  DecimalType.periodDecimal,
+                                            ),
+                                            '0.0',
                                           ),
-                                          '0.0',
-                                        ),
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              font: GoogleFonts.inter(
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color: Color(0xFF565656),
+                                                fontSize: 11.0,
+                                                letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -609,9 +625,18 @@ class _PropertyDetailsRecommendtionWidgetState
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                              color: Color(0xFF565656),
-                                              fontSize: 11.0,
-                                              letterSpacing: 0.0,
+                                        ),
+                                    ],
+                                  ),
+                                  if ((widget.propertyItem?.monthlyRent !=
+                                          0.0) &&
+                                      (widget.propertyItem?.type != 'أرض'))
+                                    Text(
+                                      ': الإيجار الشهري',
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
                                               fontWeight:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
@@ -621,15 +646,9 @@ class _PropertyDetailsRecommendtionWidgetState
                                                       .bodyMedium
                                                       .fontStyle,
                                             ),
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    ': الإيجار الشهري',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
+                                            color: Color(0xFF565656),
+                                            fontSize: 11.0,
+                                            letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -639,19 +658,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFF565656),
-                                          fontSize: 11.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
+                                    ),
                                   Flexible(
                                     child: Align(
                                       alignment: AlignmentDirectional(1.0, 0.0),
@@ -701,136 +708,16 @@ class _PropertyDetailsRecommendtionWidgetState
                                   Row(
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
-                                      Align(
-                                        alignment:
-                                            AlignmentDirectional(1.0, -1.0),
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 3.0, 0.0),
-                                          child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(0.0),
-                                            child: Image.asset(
-                                              'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
-                                              width: 13.0,
-                                              height: 13.0,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Text(
-                                        formatNumber(
-                                          widget.propertyItem!.rehabCost!,
-                                          formatType: FormatType.decimal,
-                                          decimalType:
-                                              DecimalType.periodDecimal,
-                                        ),
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              font: GoogleFonts.inter(
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                              color: Color(0xFF565656),
-                                              fontSize: 11.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontStyle,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    ': تكلفة الترميم المتوقعة',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFF565656),
-                                          fontSize: 11.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 2.0),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      children: [
-                                        Text(
-                                          'سنويًا',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color: Color(0xFF565656),
-                                                fontSize: 11.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                        ),
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
                                         Align(
                                           alignment:
                                               AlignmentDirectional(1.0, -1.0),
                                           child: Padding(
                                             padding:
                                                 EdgeInsetsDirectional.fromSTEB(
-                                                    5.0, 0.0, 3.0, 0.0),
+                                                    0.0, 0.0, 3.0, 0.0),
                                             child: ClipRRect(
                                               borderRadius:
                                                   BorderRadius.circular(0.0),
@@ -843,9 +730,12 @@ class _PropertyDetailsRecommendtionWidgetState
                                             ),
                                           ),
                                         ),
+                                      if ((widget.propertyItem?.monthlyRent !=
+                                              0.0) &&
+                                          (widget.propertyItem?.type != 'أرض'))
                                         Text(
                                           formatNumber(
-                                            widget.propertyItem!.opEx!,
+                                            widget.propertyItem!.rehabCost!,
                                             formatType: FormatType.decimal,
                                             decimalType:
                                                 DecimalType.periodDecimal,
@@ -878,10 +768,13 @@ class _PropertyDetailsRecommendtionWidgetState
                                                         .fontStyle,
                                               ),
                                         ),
-                                      ],
-                                    ),
+                                    ],
+                                  ),
+                                  if ((widget.propertyItem?.monthlyRent !=
+                                          0.0) &&
+                                      (widget.propertyItem?.type != 'أرض'))
                                     Text(
-                                      ': مصاريف الصيانة المتوقعة',
+                                      ': تكلفة الترميم المتوقعة',
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -908,6 +801,197 @@ class _PropertyDetailsRecommendtionWidgetState
                                                     .fontStyle,
                                           ),
                                     ),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 6.0, 0.0),
+                                      child: Text(
+                                        valueOrDefault<String>(
+                                          widget.propertyItem?.type,
+                                          'نوع العقار',
+                                        ),
+                                        textAlign: TextAlign.end,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional(1.0, 0.0),
+                                    child: Icon(
+                                      Icons.home_work,
+                                      color:
+                                          FlutterFlowTheme.of(context).blueDark,
+                                      size: 24.0,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 2.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      children: [
+                                        if ((widget.propertyItem
+                                                    ?.monthlyRent !=
+                                                0.0) &&
+                                            (widget.propertyItem?.type !=
+                                                'أرض'))
+                                          Text(
+                                            'سنويًا',
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.inter(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF565656),
+                                                  fontSize: 11.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                        if ((widget.propertyItem
+                                                    ?.monthlyRent !=
+                                                0.0) &&
+                                            (widget.propertyItem?.type !=
+                                                'أرض'))
+                                          Align(
+                                            alignment:
+                                                AlignmentDirectional(1.0, -1.0),
+                                            child: Padding(
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(5.0, 0.0, 3.0, 0.0),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(0.0),
+                                                child: Image.asset(
+                                                  'assets/images/Gemini_Generated_Image_keitlhkeitlhkeit.jpg',
+                                                  width: 13.0,
+                                                  height: 13.0,
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        if ((widget.propertyItem
+                                                    ?.monthlyRent !=
+                                                0.0) &&
+                                            (widget.propertyItem?.type !=
+                                                'أرض'))
+                                          Text(
+                                            formatNumber(
+                                              widget.propertyItem!.opEx!,
+                                              formatType: FormatType.decimal,
+                                              decimalType:
+                                                  DecimalType.periodDecimal,
+                                            ),
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  font: GoogleFonts.inter(
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMedium
+                                                            .fontStyle,
+                                                  ),
+                                                  color: Color(0xFF565656),
+                                                  fontSize: 11.0,
+                                                  letterSpacing: 0.0,
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                          ),
+                                      ],
+                                    ),
+                                    if ((widget.propertyItem?.monthlyRent !=
+                                            0.0) &&
+                                        (widget.propertyItem?.type != 'أرض'))
+                                      Text(
+                                        ': مصاريف الصيانة المتوقعة',
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF565656),
+                                              fontSize: 11.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
                                   ],
                                 ),
                               ),
@@ -1182,7 +1266,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                 child: Text(
                                                   valueOrDefault<String>(
                                                     widget.propertyItem
-                                                        ?.numOfLivingrooms
+                                                        ?.numOfRooms
                                                         ?.toString(),
                                                     '0',
                                                   ),
@@ -1380,8 +1464,9 @@ class _PropertyDetailsRecommendtionWidgetState
                                       0.0, 0.0, 0.0, 3.0),
                                   child: Text(
                                     valueOrDefault<String>(
-                                      widget.propertyItem?.description,
-                                      'لا يوجد وصف متوفر لهذا العقار',
+                                      functions.formatArabicText(
+                                          widget.propertyItem!.description!),
+                                      'لا يوجد وصف للعقار',
                                     ),
                                     textAlign: TextAlign.end,
                                     style: FlutterFlowTheme.of(context)
@@ -1617,9 +1702,9 @@ class _PropertyDetailsRecommendtionWidgetState
                                       gridDelegate:
                                           SliverGridDelegateWithFixedCrossAxisCount(
                                         crossAxisCount: 2,
-                                        crossAxisSpacing: 20.0,
+                                        crossAxisSpacing: 10.0,
                                         mainAxisSpacing: 10.0,
-                                        childAspectRatio: 2.2,
+                                        childAspectRatio: 2.0,
                                       ),
                                       scrollDirection: Axis.vertical,
                                       itemCount:
@@ -1631,20 +1716,28 @@ class _PropertyDetailsRecommendtionWidgetState
                                                 gridViewIndex];
                                         return Container(
                                           width: 80.0,
-                                          height: 184.4,
+                                          height: 100.0,
                                           decoration: BoxDecoration(
                                             color: Color(0x1D757575),
                                             borderRadius:
                                                 BorderRadius.circular(12.0),
                                           ),
                                           child: Column(
-                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment:
+                                                (FFMainAxisAlignment.start)
+                                                    .flutterValue,
                                             children: [
                                               Row(
                                                 mainAxisSize: MainAxisSize.max,
                                                 mainAxisAlignment:
                                                     (FFMainAxisAlignment.end)
                                                         .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment.start)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
                                                 children: [
                                                   Expanded(
                                                     child: Align(
@@ -1655,9 +1748,9 @@ class _PropertyDetailsRecommendtionWidgetState
                                                         padding:
                                                             EdgeInsetsDirectional
                                                                 .fromSTEB(
-                                                                    0.0,
+                                                                    4.0,
                                                                     2.0,
-                                                                    9.0,
+                                                                    4.0,
                                                                     0.0),
                                                         child: Text(
                                                           valueOrDefault<
@@ -1668,7 +1761,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                           ),
                                                           textAlign:
                                                               TextAlign.end,
-                                                          maxLines: 1,
+                                                          maxLines: 2,
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .bodyMedium
@@ -1678,7 +1771,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                                         .inter(
                                                                   fontWeight:
                                                                       FontWeight
-                                                                          .w600,
+                                                                          .bold,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
@@ -1686,17 +1779,19 @@ class _PropertyDetailsRecommendtionWidgetState
                                                                 ),
                                                                 color: Color(
                                                                     0xC5000000),
-                                                                fontSize: 13.0,
+                                                                fontSize: 10.0,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight:
                                                                     FontWeight
-                                                                        .w600,
+                                                                        .bold,
                                                                 fontStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
+                                                          overflow: TextOverflow
+                                                              .visible,
                                                         ),
                                                       ),
                                                     ),
@@ -1719,7 +1814,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                                               .fromSTEB(
                                                                   0.0,
                                                                   0.0,
-                                                                  9.0,
+                                                                  4.0,
                                                                   0.0),
                                                       child: Text(
                                                         valueOrDefault<String>(
@@ -1727,6 +1822,9 @@ class _PropertyDetailsRecommendtionWidgetState
                                                               .type,
                                                           'نوع الخدمة',
                                                         ),
+                                                        textAlign:
+                                                            TextAlign.end,
+                                                        maxLines: 1,
                                                         style:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -1761,73 +1859,106 @@ class _PropertyDetailsRecommendtionWidgetState
                                                   ),
                                                 ],
                                               ),
-                                              Row(
-                                                mainAxisSize: MainAxisSize.max,
-                                                mainAxisAlignment:
-                                                    (FFMainAxisAlignment.end)
-                                                        .flutterValue,
-                                                children: [
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 0.0,
-                                                                5.0, 0.0),
-                                                    child: Text(
-                                                      'كم',
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .inter(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
-                                                            color: Color(
-                                                                0xCE565656),
-                                                            fontSize: 11.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                    ),
-                                                  ),
-                                                  Align(
-                                                    alignment:
-                                                        AlignmentDirectional(
-                                                            1.0, 0.0),
-                                                    child: Padding(
+                                              Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        0.0, 0.0, 4.0, 0.0),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  mainAxisAlignment:
+                                                      (FFMainAxisAlignment.end)
+                                                          .flutterValue,
+                                                  crossAxisAlignment:
+                                                      (FFCrossAxisAlignment
+                                                              .center)
+                                                          .flutterValue,
+                                                  textBaseline:
+                                                      TextBaseline.alphabetic,
+                                                  children: [
+                                                    Padding(
                                                       padding:
                                                           EdgeInsetsDirectional
                                                               .fromSTEB(
                                                                   0.0,
                                                                   0.0,
-                                                                  9.0,
+                                                                  5.0,
                                                                   0.0),
                                                       child: Text(
-                                                        valueOrDefault<String>(
-                                                          gridViewPropertyServicesViewRow
-                                                              .distance
-                                                              ?.toString(),
-                                                          '0',
-                                                        ),
-                                                        style: FlutterFlowTheme
-                                                                .of(context)
-                                                            .bodyMedium
-                                                            .override(
-                                                              font: GoogleFonts
-                                                                  .inter(
+                                                        'كم',
+                                                        maxLines: 1,
+                                                        style:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: Color(
+                                                                      0xCE565656),
+                                                                  fontSize: 9.5,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                      ),
+                                                    ),
+                                                    Align(
+                                                      alignment:
+                                                          AlignmentDirectional(
+                                                              1.0, 0.0),
+                                                      child: Padding(
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    0.0,
+                                                                    9.0,
+                                                                    0.0),
+                                                        child: Text(
+                                                          valueOrDefault<
+                                                              String>(
+                                                            gridViewPropertyServicesViewRow
+                                                                .distance
+                                                                ?.toString(),
+                                                            '0',
+                                                          ),
+                                                          maxLines: 1,
+                                                          style: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: Color(
+                                                                    0xCE565656),
+                                                                fontSize: 9.5,
+                                                                letterSpacing:
+                                                                    0.0,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500,
@@ -1836,24 +1967,11 @@ class _PropertyDetailsRecommendtionWidgetState
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                               ),
-                                                              color: Color(
-                                                                  0xCE565656),
-                                                              fontSize: 11.0,
-                                                              letterSpacing:
-                                                                  0.0,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                            ),
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
                                               ),
                                             ],
                                           ),
@@ -2474,7 +2592,7 @@ class _PropertyDetailsRecommendtionWidgetState
                                   child: FFButtonWidget(
                                     onPressed: () async {
                                       await launchURL(
-                                          'https://wa.me/${containerSellerRow?.phoneNum?.toString()}');
+                                          'https://wa.me/${containerSellerRow?.phoneNum.toString()}');
                                     },
                                     text: 'واتساب',
                                     icon: Icon(
@@ -2527,8 +2645,8 @@ class _PropertyDetailsRecommendtionWidgetState
                                     onPressed: () async {
                                       await launchUrl(Uri(
                                         scheme: 'tel',
-                                        path: containerSellerRow!.phoneNum!
-                                            .toString(),
+                                        path:
+                                            '0${containerSellerRow?.phoneNum.toString()}',
                                       ));
                                     },
                                     text: 'اتصال',

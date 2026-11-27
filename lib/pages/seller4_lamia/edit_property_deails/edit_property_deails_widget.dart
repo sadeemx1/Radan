@@ -705,7 +705,7 @@ class _EditPropertyDeailsWidgetState extends State<EditPropertyDeailsWidget> {
                                           ),
                                       textAlign: TextAlign.end,
                                       maxLines: null,
-                                      maxLength: 220,
+                                      maxLength: 500,
                                       maxLengthEnforcement:
                                           MaxLengthEnforcement.enforced,
                                       cursorColor: FlutterFlowTheme.of(context)
@@ -938,7 +938,7 @@ class _EditPropertyDeailsWidgetState extends State<EditPropertyDeailsWidget> {
                                         TextEditingController(
                                       text: editPropertyDeailsPropertyRow
                                           ?.monthlyRent
-                                          .toString(),
+                                          ?.toString(),
                                     ),
                                     focusNode: _model.textFieldFocusNode4,
                                     autofocus: false,

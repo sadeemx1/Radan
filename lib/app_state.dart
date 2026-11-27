@@ -282,12 +282,6 @@ class FFAppState extends ChangeNotifier {
     _propertyArea = value;
   }
 
-  int _roomsCount = 0;
-  int get roomsCount => _roomsCount;
-  set roomsCount(int value) {
-    _roomsCount = value;
-  }
-
   int _bathroomsCount = 0;
   int get bathroomsCount => _bathroomsCount;
   set bathroomsCount(int value) {
@@ -491,6 +485,12 @@ class FFAppState extends ChangeNotifier {
 
   void insertAtIndexInIsBotList(int index, bool value) {
     isBotList.insert(index, value);
+  }
+
+  int _roomsCount = 0;
+  int get roomsCount => _roomsCount;
+  set roomsCount(int value) {
+    _roomsCount = value;
   }
 }
 

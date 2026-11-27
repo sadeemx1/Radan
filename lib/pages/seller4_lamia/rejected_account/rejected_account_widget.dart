@@ -55,7 +55,7 @@ class _RejectedAccountWidgetState extends State<RejectedAccountWidget> {
               borderRadius: BorderRadius.circular(8.0),
               child: Image.asset(
                 'assets/images/Screenshot_(221).png',
-                width: 393.0,
+                width: double.infinity,
                 height: 852.0,
                 fit: BoxFit.cover,
               ),
@@ -83,7 +83,7 @@ class _RejectedAccountWidgetState extends State<RejectedAccountWidget> {
                 child: Container(
                   decoration: BoxDecoration(),
                   child: Container(
-                    width: MediaQuery.sizeOf(context).width * 3.973,
+                    width: double.infinity,
                     height: 630.0,
                     decoration: BoxDecoration(
                       color: Color(0xFFFAF9F6),

@@ -460,7 +460,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               controller: _model.textController2 ??=
                                   TextEditingController(
                                 text:
-                                    editProfileSellerRow?.phoneNum?.toString(),
+                                    editProfileSellerRow?.phoneNum.toString(),
                               ),
                               focusNode: _model.textFieldFocusNode2,
                               autofocus: false,
@@ -853,45 +853,63 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             EdgeInsetsDirectional.fromSTEB(0.0, 75.0, 0.0, 0.0),
                         child: FFButtonWidget(
                           onPressed: () async {
-                            if (functions
-                                .isValidSaudiNum(_model.textController2.text)) {
-                              await SellerTable().update(
-                                data: {
-                                  'Name': _model.textController1.text,
-                                  'PhoneNum':
-                                      int.tryParse(_model.textController2.text),
-                                  'WhatsappNum':
-                                      int.tryParse(_model.textController3.text),
-                                  'Bio': _model.textController4.text,
-                                  'ProfileImage':
-                                      _model.profileImageURL != null &&
-                                              _model.profileImageURL != ''
-                                          ? _model.profileImageURL
-                                          : editProfileSellerRow?.profileImage,
-                                },
-                                matchingRows: (rows) => rows.eqOrNull(
-                                  'SellerID',
-                                  widget.sellerId,
-                                ),
-                              );
-                              _model.profileImageURL = null;
-                              safeSetState(() {});
-
-                              context.pushNamed(
-                                SellerProfile2Widget.routeName,
-                                queryParameters: {
-                                  'sellerId': serializeParam(
+                            if (_model.textController1.text != '') {
+                              if (functions.isValidSaudiNum(
+                                      _model.textController2.text) ==
+                                  true) {
+                                await SellerTable().update(
+                                  data: {
+                                    'Name': _model.textController1.text,
+                                    'PhoneNum': int.tryParse(
+                                        _model.textController2.text),
+                                    'WhatsappNum': int.tryParse(
+                                        _model.textController3.text),
+                                    'Bio': _model.textController4.text,
+                                    'ProfileImage': _model.profileImageURL !=
+                                                null &&
+                                            _model.profileImageURL != ''
+                                        ? _model.profileImageURL
+                                        : editProfileSellerRow?.profileImage,
+                                  },
+                                  matchingRows: (rows) => rows.eqOrNull(
+                                    'SellerID',
                                     widget.sellerId,
-                                    ParamType.String,
                                   ),
-                                }.withoutNulls,
-                              );
+                                );
+                                _model.profileImageURL = null;
+                                safeSetState(() {});
+
+                                context.pushNamed(
+                                  SellerProfile2Widget.routeName,
+                                  queryParameters: {
+                                    'sellerId': serializeParam(
+                                      widget.sellerId,
+                                      ParamType.String,
+                                    ),
+                                  }.withoutNulls,
+                                );
+                              } else {
+                                ScaffoldMessenger.of(context).clearSnackBars();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'الرجاء ادخال رقم جوال صحيح',
+                                      style: TextStyle(
+                                        color: Color(0xFF092C51),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    duration: Duration(milliseconds: 4000),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).alternate,
+                                  ),
+                                );
+                              }
                             } else {
-                              ScaffoldMessenger.of(context).clearSnackBars();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'الرجاء ادخال رقم جوال صحيح',
+                                    'الرجاء ادخال الاسم',
                                     style: TextStyle(
                                       color: Color(0xFF092C51),
                                       fontWeight: FontWeight.w500,

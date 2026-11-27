@@ -61,7 +61,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).customColor20,
         appBar: AppBar(
-          backgroundColor: Color(0xFFFAF9F6),
+          backgroundColor: Color(0xFFF5F5F5),
           automaticallyImplyLeading: false,
           leading: FlutterFlowIconButton(
             borderRadius: 22.0,
@@ -395,9 +395,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                                               .bodyMedium
                                                               .fontStyle,
                                                     ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .darik,
+                                                    color: Color(0xFF092C51),
                                                     fontSize: 14.0,
                                                     letterSpacing: 0.0,
                                                     fontWeight: FontWeight.w600,
@@ -627,7 +625,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                               .bodyMedium
                                               .override(
                                                 font: GoogleFonts.inter(
-                                                  fontWeight: FontWeight.w600,
+                                                  fontWeight: FontWeight.w500,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
                                                               context)
@@ -639,7 +637,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                                         .darik,
                                                 fontSize: 14.0,
                                                 letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w600,
+                                                fontWeight: FontWeight.w500,
                                                 fontStyle:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -737,9 +735,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                                               .bodyMedium
                                                               .fontStyle,
                                                     ),
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .darik,
+                                                    color: Color(0xFF092C51),
                                                     fontSize: 14.0,
                                                     letterSpacing: 0.0,
                                                     fontWeight: FontWeight.w600,
@@ -969,7 +965,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                               .bodyMedium
                                               .override(
                                                 font: GoogleFonts.inter(
-                                                  fontWeight: FontWeight.w600,
+                                                  fontWeight: FontWeight.w500,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
                                                               context)
@@ -981,7 +977,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                                         .darik,
                                                 fontSize: 14.0,
                                                 letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w600,
+                                                fontWeight: FontWeight.w500,
                                                 fontStyle:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium

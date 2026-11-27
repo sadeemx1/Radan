@@ -257,6 +257,36 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                         .labelMedium
                                                         .fontStyle,
                                               ),
+                                          errorStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .bodyMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .error,
+                                                fontSize: 16.0,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
                                               color: Color(0x00000000),
@@ -1495,8 +1525,8 @@ class _CreatAccountWidgetState extends State<CreatAccountWidget> {
                                                 context: context,
                                                 builder: (alertDialogContext) {
                                                   return AlertDialog(
-                                                    title:
-                                                        Text('سياسة الخصوصية'),
+                                                    title: Text(
+                                                        '　　　سياسة الخصوصية'),
                                                     content: Text(
                                                         ' ‏نحن نلتزم بحماية خصوصية المستخدمين والحفاظ على سرية بياناتهم. ‏يتم استخدام المعلومات المدخلة داخل التطبيق فقط لتحسين الخدمات وتجربة الاستخدام. ‏لا تتم مشاركة البيانات مع أي طرف خارجي دون موافقة المستخدم'),
                                                     actions: [

@@ -116,10 +116,10 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                         FFAppState().propertyLongitude = 0.0;
                         FFAppState().propertyAge = '';
                         FFAppState().propertyArea = 0.0;
-                        FFAppState().roomsCount = 0;
                         FFAppState().bathroomsCount = 0;
                         FFAppState().livingroomsCount = 0;
                         FFAppState().propertyImage = [];
+                        FFAppState().roomsCount = 0;
                         safeSetState(() {});
 
                         context.pushNamed(SellerProfile2Widget.routeName);
@@ -797,12 +797,26 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                       children: [
                         FFButtonWidget(
                           onPressed: () async {
+                            FFAppState().propertyAge = _model.dropDownValue!;
+                            FFAppState().propertyArea =
+                                double.parse(_model.textController.text);
+                            FFAppState().bathroomsCount =
+                                FFAppState().bathroomsCount;
+                            FFAppState().livingroomsCount =
+                                FFAppState().livingroomsCount;
+                            FFAppState().roomsCount = FFAppState().roomsCount;
+                            safeSetState(() {});
                             if ((FFAppState().propertyAge != '') &&
                                 (FFAppState().propertyArea > 0.0) &&
                                 (_model.textController.text != '')) {
                               FFAppState().propertyAge = _model.dropDownValue!;
                               FFAppState().propertyArea =
                                   double.parse(_model.textController.text);
+                              FFAppState().bathroomsCount =
+                                  FFAppState().bathroomsCount;
+                              FFAppState().livingroomsCount =
+                                  FFAppState().livingroomsCount;
+                              FFAppState().roomsCount = FFAppState().roomsCount;
                               safeSetState(() {});
                               _model.newProperty =
                                   await PropertyTable().insert({
@@ -853,12 +867,12 @@ class _AddPropertyDetailsWidgetState extends State<AddPropertyDetailsWidget> {
                               FFAppState().propertyLongitude = 0.0;
                               FFAppState().propertyAge = '';
                               FFAppState().propertyArea = 0.0;
-                              FFAppState().roomsCount = 0;
                               FFAppState().bathroomsCount = 0;
                               FFAppState().livingroomsCount = 0;
                               FFAppState().propertyImage = [];
                               FFAppState().city = '';
                               FFAppState().district = '';
+                              FFAppState().roomsCount = 0;
                               safeSetState(() {});
 
                               context.pushNamed(

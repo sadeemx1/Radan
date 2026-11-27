@@ -110,10 +110,10 @@ class _AddPropertyCostWidgetState extends State<AddPropertyCostWidget> {
                           FFAppState().propertyLongitude = 0.0;
                           FFAppState().propertyAge = '';
                           FFAppState().propertyArea = 0.0;
-                          FFAppState().roomsCount = 0;
                           FFAppState().bathroomsCount = 0;
                           FFAppState().livingroomsCount = 0;
                           FFAppState().propertyImage = [];
+                          FFAppState().roomsCount = 0;
                           safeSetState(() {});
 
                           context.pushNamed(SellerProfile2Widget.routeName);
@@ -534,15 +534,14 @@ class _AddPropertyCostWidgetState extends State<AddPropertyCostWidget> {
                       children: [
                         FFButtonWidget(
                           onPressed: () async {
-                            FFAppState().renovationCost =
-                                double.parse(_model.textController1.text);
-                            FFAppState().annualOperatingCost =
-                                double.parse(_model.textController2.text);
-                            safeSetState(() {});
                             if ((_model.textController1.text != '') &&
-                                (_model.textController2.text != '') &&
-                                (FFAppState().renovationCost > 0.0) &&
-                                (FFAppState().annualOperatingCost > 0.0)) {
+                                (_model.textController2.text != '')) {
+                              FFAppState().renovationCost =
+                                  double.parse(_model.textController1.text);
+                              FFAppState().annualOperatingCost =
+                                  double.parse(_model.textController2.text);
+                              safeSetState(() {});
+
                               context.pushNamed(
                                 AddPropertyLocationWidget.routeName,
                                 queryParameters: {

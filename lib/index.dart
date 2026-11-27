@@ -78,5 +78,5 @@ export '/pages/investment_and_a_i4_sadeem/no_property_found/no_property_found_wi
     show NoPropertyFoundWidget;
 export '/pages/investment_and_a_i4_sadeem/chatbot/chatbot_widget.dart'
     show ChatbotWidget;
-export '/pages/seller4_lamia/property_details_seller/property_details_seller_widget.dart'
-    show PropertyDetailsSellerWidget;
+export '/pages/seller4_lamia/property_details_copy/property_details_copy_widget.dart'
+    show PropertyDetailsCopyWidget;

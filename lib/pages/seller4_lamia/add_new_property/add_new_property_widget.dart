@@ -132,10 +132,10 @@ class _AddNewPropertyWidgetState extends State<AddNewPropertyWidget> {
                             FFAppState().propertyLongitude = 0.0;
                             FFAppState().propertyAge = '';
                             FFAppState().propertyArea = 0.0;
-                            FFAppState().roomsCount = 0;
                             FFAppState().bathroomsCount = 0;
                             FFAppState().livingroomsCount = 0;
                             FFAppState().propertyImage = [];
+                            FFAppState().roomsCount = 0;
                             safeSetState(() {});
 
                             context.pushNamed(SellerProfile2Widget.routeName);
@@ -557,7 +557,7 @@ class _AddNewPropertyWidgetState extends State<AddNewPropertyWidget> {
                                   ),
                           textAlign: TextAlign.end,
                           maxLines: null,
-                          maxLength: 220,
+                          maxLength: 500,
                           maxLengthEnforcement: MaxLengthEnforcement.enforced,
                           cursorColor: FlutterFlowTheme.of(context).primaryText,
                           enableInteractiveSelection: true,

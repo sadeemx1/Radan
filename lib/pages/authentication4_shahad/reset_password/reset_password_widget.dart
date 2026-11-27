@@ -2,6 +2,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/custom_code/actions/index.dart' as actions;
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'reset_password_model.dart';
@@ -377,7 +378,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                                     0.0, 100.0, 0.0, 0.0),
                                 child: FFButtonWidget(
                                   onPressed: () async {
-                                    context.safePop();
+                                    context.pushNamed(LoginWidget.routeName);
                                   },
                                   text: 'تراجع',
                                   options: FFButtonOptions(

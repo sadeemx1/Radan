@@ -366,9 +366,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => ChatbotWidget(),
         ),
         FFRoute(
-          name: PropertyDetailsSellerWidget.routeName,
-          path: PropertyDetailsSellerWidget.routePath,
-          builder: (context, params) => PropertyDetailsSellerWidget(
+          name: PropertyDetailsCopyWidget.routeName,
+          path: PropertyDetailsCopyWidget.routePath,
+          builder: (context, params) => PropertyDetailsCopyWidget(
             propertyItem: params.getParam<PropertyRow>(
               'propertyItem',
               ParamType.SupabaseRow,

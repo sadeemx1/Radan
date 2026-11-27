@@ -26,11 +26,11 @@ class PropertyRow extends SupabaseDataRow {
   double get price => getField<double>('Price')!;
   set price(double value) => setField<double>('Price', value);
 
-  double get monthlyRent => getField<double>('monthlyRent')!;
-  set monthlyRent(double value) => setField<double>('monthlyRent', value);
+  double? get monthlyRent => getField<double>('monthlyRent');
+  set monthlyRent(double? value) => setField<double>('monthlyRent', value);
 
-  String get description => getField<String>('Description')!;
-  set description(String value) => setField<String>('Description', value);
+  String? get description => getField<String>('Description');
+  set description(String? value) => setField<String>('Description', value);
 
   int get yearBuilt => getField<int>('yearBuilt')!;
   set yearBuilt(int value) => setField<int>('yearBuilt', value);

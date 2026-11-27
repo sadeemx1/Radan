@@ -1,4 +1,5 @@
 import '/backend/supabase/supabase.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -136,6 +137,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -155,6 +157,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -204,6 +207,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                     .fontStyle,
                               ),
                               color: Colors.black,
+                              fontSize: 16.0,
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodyMedium
@@ -242,6 +246,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -261,6 +266,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -310,6 +316,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                     .fontStyle,
                               ),
                               color: Colors.black,
+                              fontSize: 16.0,
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodyMedium
@@ -378,6 +385,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -397,6 +405,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -446,6 +455,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                     .fontStyle,
                               ),
                               color: Colors.black,
+                              fontSize: 16.0,
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodyMedium
@@ -454,6 +464,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                   .bodyMedium
                                   .fontStyle,
                             ),
+                        keyboardType: (FFKeyboardType.decimal).flutterValue,
                         cursorColor: FlutterFlowTheme.of(context).primaryText,
                         enableInteractiveSelection: true,
                         validator: _model.roiMaxTextControllerValidator
@@ -482,6 +493,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -501,6 +513,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                           .labelMedium
                                           .fontStyle,
                                     ),
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .labelMedium
@@ -550,6 +563,7 @@ class _FiltersMapWidgetState extends State<FiltersMapWidget> {
                                     .fontStyle,
                               ),
                               color: Colors.black,
+                              fontSize: 16.0,
                               letterSpacing: 0.0,
                               fontWeight: FlutterFlowTheme.of(context)
                                   .bodyMedium

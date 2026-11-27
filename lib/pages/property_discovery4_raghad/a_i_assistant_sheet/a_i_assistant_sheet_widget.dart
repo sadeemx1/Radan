@@ -172,11 +172,11 @@ class _AIAssistantSheetWidgetState extends State<AIAssistantSheetWidget> {
                             text: 'تراجع',
                             options: FFButtonOptions(
                               width: 120.0,
-                              height: 52.0,
+                              height: 40.0,
                               padding: EdgeInsets.all(8.0),
                               iconPadding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
-                              color: Color(0xFFFAF9F6),
+                              color: Colors.white,
                               textStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(

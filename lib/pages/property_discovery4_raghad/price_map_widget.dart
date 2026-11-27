@@ -143,6 +143,24 @@ class _PriceMapWidgetState extends State<PriceMapWidget> {
         gm.BitmapDescriptor.hueCyan);
   }
 
+  Future<bool> _isTapBlocked(gm.LatLng pos) async {
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) return true;
+
+    final controller = _mapController;
+    final box = context.findRenderObject() as RenderBox?;
+    if (controller == null || box == null) return false;
+
+    final sc = await controller.getScreenCoordinate(pos);
+    if (!mounted) return true;
+    final y = sc.y.toDouble();
+    final h = box.size.height;
+
+    const double topZone = 170.0;
+    const double bottomZone = 200.0;
+    return y < topZone || y > h - bottomZone;
+  }
+
   Future<void> _loadCustomMarkers() async {
     if (widget.properties.isEmpty) {
       if (mounted) setState(() => _markers = {});
@@ -187,7 +205,9 @@ class _PriceMapWidgetState extends State<PriceMapWidget> {
             icon: icon,
             infoWindow: gm.InfoWindow.noText,
             consumeTapEvents: true,
-            onTap: () {
+            onTap: () async {
+              if (await _isTapBlocked(gm.LatLng(lat, lng))) return;
+              if (!mounted) return;
               if (widget.onMarkerTap != null) {
                 widget.onMarkerTap!(prop);
               }

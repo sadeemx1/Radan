@@ -15,10 +15,17 @@ const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 class AskGeminiCall {
   static Future<ApiCallResponse> call({
     String? prompt = '',
+    List<String>? chatMessagesList,
+    List<bool>? isBotListList,
   }) async {
+    final chatMessages = _serializeList(chatMessagesList);
+    final isBotList = _serializeList(isBotListList);
+
     final ffApiRequestBody = '''
 {
-  "prompt": ${prompt == null ? 'null' : '"${prompt}"'}
+  "prompt": ${prompt == null ? 'null' : '"${escapeStringForJson(prompt)}"'},
+  "chatMessages": ${chatMessages},
+  "isBotList": ${isBotList}
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'AskGemini',

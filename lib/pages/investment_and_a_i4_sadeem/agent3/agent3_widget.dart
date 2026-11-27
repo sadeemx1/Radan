@@ -208,63 +208,99 @@ class _Agent3WidgetState extends State<Agent3Widget> {
                   Padding(
                     padding:
                         EdgeInsetsDirectional.fromSTEB(60.0, 0.0, 60.0, 0.0),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
-                                20.0, 0.0, 20.0, 0.0),
-                            child:
-                                FutureBuilder<List<PropertyLocationsViewRow>>(
-                              future: PropertyLocationsViewTable().queryRows(
-                                queryFn: (q) => q.eqOrNull(
-                                  'city',
-                                  _model.cityDropDownValue,
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        if (_model.cityDropDownValue == null ||
+                            _model.cityDropDownValue == '') {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'يرجى اختيار المدينة أولاً',
+                                style: TextStyle(
+                                  color: FlutterFlowTheme.of(context)
+                                      .secondaryBackground,
                                 ),
+                                textAlign: TextAlign.center,
                               ),
-                              builder: (context, snapshot) {
-                                // Customize what your widget looks like when it's loading.
-                                if (!snapshot.hasData) {
-                                  return Center(
-                                    child: SizedBox(
-                                      width: 50.0,
-                                      height: 50.0,
-                                      child: CircularProgressIndicator(
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                          FlutterFlowTheme.of(context).primary,
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor: Color(0xFF092C51),
+                            ),
+                          );
+                        }
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  20.0, 0.0, 20.0, 0.0),
+                              child:
+                                  FutureBuilder<List<PropertyLocationsViewRow>>(
+                                future: PropertyLocationsViewTable().queryRows(
+                                  queryFn: (q) => q.eqOrNull(
+                                    'city',
+                                    _model.cityDropDownValue,
+                                  ),
+                                ),
+                                builder: (context, snapshot) {
+                                  // Customize what your widget looks like when it's loading.
+                                  if (!snapshot.hasData) {
+                                    return Center(
+                                      child: SizedBox(
+                                        width: 50.0,
+                                        height: 50.0,
+                                        child: CircularProgressIndicator(
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            FlutterFlowTheme.of(context)
+                                                .primary,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                }
-                                List<PropertyLocationsViewRow>
-                                    districtDropDownPropertyLocationsViewRowList =
-                                    snapshot.data!;
+                                    );
+                                  }
+                                  List<PropertyLocationsViewRow>
+                                      districtDropDownPropertyLocationsViewRowList =
+                                      snapshot.data!;
 
-                                return FlutterFlowDropDown<String>(
-                                  controller:
-                                      _model.districtDropDownValueController ??=
-                                          FormFieldController<String>(null),
-                                  options:
-                                      districtDropDownPropertyLocationsViewRowList
-                                          .map((e) => e.district)
-                                          .withoutNulls
-                                          .toList(),
-                                  onChanged: (val) async {
-                                    safeSetState(() =>
-                                        _model.districtDropDownValue = val);
-                                    FFAppState().appSelectedDistrict =
-                                        _model.districtDropDownValue!;
-                                    safeSetState(() {});
-                                  },
-                                  width: 200.0,
-                                  height: 40.0,
-                                  textStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        font: GoogleFonts.inter(
+                                  return FlutterFlowDropDown<String>(
+                                    controller: _model
+                                            .districtDropDownValueController ??=
+                                        FormFieldController<String>(null),
+                                    options:
+                                        districtDropDownPropertyLocationsViewRowList
+                                            .map((e) => e.district)
+                                            .withoutNulls
+                                            .toList(),
+                                    onChanged: (val) async {
+                                      safeSetState(() =>
+                                          _model.districtDropDownValue = val);
+                                      FFAppState().appSelectedDistrict =
+                                          _model.districtDropDownValue!;
+                                      safeSetState(() {});
+                                    },
+                                    width: 200.0,
+                                    height: 40.0,
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          color: Colors.black,
+                                          letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
@@ -274,39 +310,34 @@ class _Agent3WidgetState extends State<Agent3Widget> {
                                                   .bodyMedium
                                                   .fontStyle,
                                         ),
-                                        color: Colors.black,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
-                                      ),
-                                  hintText: 'اختر الحي',
-                                  icon: Icon(
-                                    Icons.keyboard_arrow_down_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryText,
-                                    size: 24.0,
-                                  ),
-                                  fillColor: Colors.white,
-                                  elevation: 2.0,
-                                  borderColor: Color(0x8E000000),
-                                  borderWidth: 0.0,
-                                  borderRadius: 8.0,
-                                  margin: EdgeInsetsDirectional.fromSTEB(
-                                      12.0, 0.0, 12.0, 0.0),
-                                  hidesUnderline: true,
-                                  isOverButton: false,
-                                  isSearchable: false,
-                                  isMultiSelect: false,
-                                );
-                              },
+                                    hintText: 'اختر الحي',
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      size: 24.0,
+                                    ),
+                                    fillColor: Colors.white,
+                                    elevation: 2.0,
+                                    borderColor: Color(0x8E000000),
+                                    borderWidth: 0.0,
+                                    borderRadius: 8.0,
+                                    margin: EdgeInsetsDirectional.fromSTEB(
+                                        12.0, 0.0, 12.0, 0.0),
+                                    hidesUnderline: true,
+                                    disabled:
+                                        _model.cityDropDownValue == null ||
+                                            _model.cityDropDownValue == '',
+                                    isOverButton: false,
+                                    isSearchable: false,
+                                    isMultiSelect: false,
+                                  );
+                                },
+                              ),
                             ),
                           ),
-                        ),
-                      ].divide(SizedBox(width: 20.0)),
+                        ].divide(SizedBox(width: 20.0)),
+                      ),
                     ),
                   ),
                   Padding(
@@ -393,7 +424,11 @@ class _Agent3WidgetState extends State<Agent3Widget> {
                                 onPressed: () async {
                                   if ((FFAppState().appSelectedCity != '') &&
                                       (FFAppState().appSelectedDistrict !=
-                                              '')) {
+                                              '') &&
+                                      (_model.cityDropDownValue != null &&
+                                          _model.cityDropDownValue != '') &&
+                                      (_model.districtDropDownValue != null &&
+                                          _model.districtDropDownValue != '')) {
                                     _model.foundProperties =
                                         await DistinctCitiesViewTable()
                                             .queryRows(
