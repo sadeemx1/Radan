@@ -615,8 +615,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                         padding: EdgeInsets.all(8.0),
                                         child: Text(
                                           valueOrDefault<String>(
-                                            widget
-                                                .propertyOne?.numOfLivingrooms
+                                            widget.propertyOne?.numOfRooms
                                                 ?.toString(),
                                             '-',
                                           ),
@@ -955,8 +954,7 @@ class _ComparisonResultsWidgetState extends State<ComparisonResultsWidget> {
                                         padding: EdgeInsets.all(8.0),
                                         child: Text(
                                           valueOrDefault<String>(
-                                            widget
-                                                .propertyTwo?.numOfLivingrooms
+                                            widget.propertyTwo?.numOfRooms
                                                 ?.toString(),
                                             '-',
                                           ),
